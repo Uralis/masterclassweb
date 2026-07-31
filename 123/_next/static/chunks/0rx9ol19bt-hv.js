@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,69256,t=>{"use strict";var n=t.i(43476);t.s(["PrintButton",0,function({label:t="Распечатать материалы"}){return(0,n.jsx)("button",{className:"button button-secondary print-button",type:"button",onClick:()=>window.print(),children:t})}])}]);
