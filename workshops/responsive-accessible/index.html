@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Адаптивность и доступность — Веб-проект</title>
+<meta name="description" content="Ты найдёшь дефекты на узком экране, добавишь адаптацию и проведёшь базовую проверку доступности: структура, alt, контраст, фокус и понятные подписи.">
+<link rel="shortcut icon" href="../../favicon.svg">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body data-root-prefix="../../" data-page="workshops/responsive-accessible/index.html">
+<a class="skip-link" href="#main-content">Перейти к содержанию</a><header class="site-header"><div class="shell header-inner">
+<a class="brand" aria-label="Веб-проект — на главную" href="../../index.html"><span aria-hidden="true">&lt;/&gt;</span><span class="brand-copy"><strong>Веб-проект</strong><small>8 практических занятий</small></span></a><nav class="desktop-nav" aria-label="Основная навигация"><a aria-current="page" href="../index.html">Маршрут</a><a href="../../handbook/index.html">Справочник</a><a href="../../students/index.html">Рабочая тетрадь</a><a href="../../teachers/index.html">Педагогу</a><a href="../../downloads/index.html">Скачать</a></nav><details class="mobile-menu"><summary>Меню</summary><nav aria-label="Мобильная навигация"><a aria-current="page" href="../index.html">Маршрут</a><a href="../../handbook/index.html">Справочник</a><a href="../../students/index.html">Рабочая тетрадь</a><a href="../../teachers/index.html">Педагогу</a><a href="../../downloads/index.html">Скачать</a><a href="../../diagnostics/index.html">Диагностика</a><a href="../../safety/index.html">Безопасность</a></nav></details>
+</div></header><main id="main-content"><section class="lesson-hero"><div class="shell">
+<nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="../../index.html">Главная</a><span aria-hidden="true">/</span><a href="../index.html">Маршрут</a><span aria-hidden="true">/</span><span>Занятие 5</span></nav><div class="lesson-hero__grid">
+<div class="lesson-hero__copy">
+<p class="eyebrow">Занятие 5 из 8 · 90 минут</p>
+<h1>Адаптивность и доступность</h1>
+<p class="lesson-question">Как сделать страницу удобной не только на компьютере автора?</p>
+<p class="lesson-lead">Ты найдёшь дефекты на узком экране, добавишь адаптацию и проведёшь базовую проверку доступности: структура, alt, контраст, фокус и понятные подписи.</p>
+<div class="lesson-hero__actions">
+<a class="button button-primary" href="#practice">Перейти к практике</a><a class="button button-quiet" href="#notebook">Открыть рабочую тетрадь</a><a class="button button-secondary" href="../../downloads/v3/presentations/MK05_responsive_accessibility.pptx" download="">Скачать презентацию</a>
+</div>
+</div>
+<aside class="lesson-result" aria-labelledby="lesson-result-title"><p>Контрольная точка занятия</p>
+<h2 id="lesson-result-title">Исправленная мобильная версия и заполненный чек-лист доступности</h2>
+<ul>
+<li>нет горизонтальной прокрутки на целевом узком экране</li>
+<li>текст и изображения гибко помещаются в контейнер</li>
+<li>основной сценарий выполняется клавиатурой</li>
+</ul>
+<span>Сегодня ты пробуешь функцию: <strong>Специалист по качеству интерфейса</strong></span></aside>
+</div>
+</div></section><nav class="lesson-jump" aria-label="Разделы занятия"><div class="shell">
+<a href="#start">Старт</a><a href="#theory">Разобраться</a><a href="#practice">Сделать</a><a href="#check">Проверить</a><a href="#notebook">Записать</a><a href="#finish">Завершить</a>
+</div></nav><section class="section lesson-section"><div class="shell lesson-layout">
+<article class="lesson-main"><section id="start" class="lesson-block" aria-labelledby="start-title"><p class="section-index">01 · перед работой</p>
+<h2 id="start-title">Что нужно понять и подготовить</h2>
+<div class="lesson-goal">
+<span>Цель понятным языком</span><p>К концу занятия страница будет работать на узком экране, при увеличении и с клавиатуры, а найденные барьеры будут описаны и исправлены.</p>
+</div>
+<div class="lesson-two-columns">
+<div>
+<h3>Понадобится</h3>
+<ul class="plain-checks">
+<li>готовая HTML/CSS-версия</li>
+<li>режим мобильного экрана в инструментах браузера</li>
+<li>чек-лист доступности и партнёр для проверки</li>
+</ul>
+</div>
+<div>
+<h3>До начала занятия</h3>
+<ul class="plain-checks">
+<li>Открой оформленную контрольную версию.</li>
+<li>Подготовь ширины проверки: около 360, 768 и 1280 пикселей.</li>
+<li>Убедись, что до всех действий можно добраться клавишей Tab.</li>
+</ul>
+</div>
+</div>
+<details class="lesson-plan"><summary><span>План на 90 минут</span>Посмотреть этапы и контроль времени</summary><ol class="timeline">
+<li>
+<div class="time">10<span>мин</span>
+</div>
+<div>
+<h3>Проблематизация</h3>
+<p>Находишь дефекты на узком экране и называешь, кому они мешают.</p>
+<strong>Результат: Список рисков</strong>
+</div>
+</li>
+<li>
+<div class="time">15<span>мин</span>
+</div>
+<div>
+<h3>Демонстрация</h3>
+<p>Применяешь viewport, max-width и один медиазапрос.</p>
+<strong>Результат: Базовая настройка</strong>
+</div>
+</li>
+<li>
+<div class="time">25<span>мин</span>
+</div>
+<div>
+<h3>Адаптация</h3>
+<p>Исправляешь переполнение, сетку, размер текста и зоны нажатия.</p>
+<strong>Результат: Мобильная версия</strong>
+</div>
+</li>
+<li>
+<div class="time">20<span>мин</span>
+</div>
+<div>
+<h3>Чек-лист доступности</h3>
+<p>Проверяешь alt, контраст, фокус, подписи и порядок заголовков.</p>
+<strong>Результат: Исправления</strong>
+</div>
+</li>
+<li>
+<div class="time">15<span>мин</span>
+</div>
+<div>
+<h3>Парное тестирование</h3>
+<p>Проходишь чужую страницу только клавиатурой и даёшь фактический отзыв.</p>
+<strong>Результат: Отзыв</strong>
+</div>
+</li>
+<li>
+<div class="time">5<span>мин</span>
+</div>
+<div>
+<h3>Рефлексия</h3>
+<p>Формулируешь, почему качество зависит от разных условий использования.</p>
+<strong>Результат: Запись</strong>
+</div>
+</li>
+</ol></details></section><section id="theory" class="lesson-block" aria-labelledby="theory-title"><p class="section-index">02 · коротко о главном</p>
+<h2 id="theory-title">Разберись перед практикой</h2>
+<p class="section-lead">Не заучивай определения. Открой пояснение, найди связь со своим проектом и только затем переходи к действиям.</p>
+<dl class="term-grid">
+<div>
+<dt>Адаптивность</dt>
+<dd>способность интерфейса приспосабливаться к разным размерам экрана</dd>
+</div>
+<div>
+<dt>Медиазапрос</dt>
+<dd>CSS-условие для изменения компоновки при определённых характеристиках экрана</dd>
+</div>
+<div>
+<dt>Доступность</dt>
+<dd>возможность получить содержание и выполнить действие в разных условиях и разными способами</dd>
+</div>
+<div>
+<dt>Фокус</dt>
+<dd>указатель элемента, с которым сейчас взаимодействует пользователь клавиатуры</dd>
+</div>
+<div>
+<dt>Alt</dt>
+<dd>текстовая замена смысла содержательного изображения</dd>
+</div>
+</dl>
+<div class="explainer-stack">
+<details open=""><summary>Мобильная версия — не уменьшенная копия</summary><p>На узком экране блоки могут перейти в один столбец, навигация — переноситься, а изображения — уменьшаться. Важно сохранить содержание и главное действие, а не каждый пиксель.</p>
+<div>
+<strong>Запомни:</strong> Сначала исправляй то, что мешает читать или действовать, затем косметику.</div></details><details><summary>Доступность проверяют действиями</summary><p>Наличие атрибутов само по себе не гарантирует удобство. Нужно пройти страницу клавишей Tab, увеличить масштаб, прочитать тексты ссылок и проверить смысл без цвета.</p>
+<div>
+<strong>Запомни:</strong> Чек-лист — учебная проверка, а не сертификат соответствия WCAG.</div></details><details><summary>Барьер нужно связать с пользователем</summary><p>Фраза «кнопка некрасивая» не описывает проблему. Полезная запись показывает, кому и почему трудно: например, «при фокусе кнопка не выделяется, поэтому путь с клавиатуры теряется».</p>
+<div>
+<strong>Запомни:</strong> Проблема → влияние → исправление → повторная проверка.</div></details>
+</div></section><section id="practice" class="lesson-block" aria-labelledby="practice-title"><p class="section-index">03 · основная практика</p>
+<h2 id="practice-title">Сделай по шагам</h2>
+<p class="section-lead">После каждого шага остановись и проверь результат. Если проверка не проходит, не переходи дальше — открой карточки помощи ниже.</p>
+<ol class="practice-steps">
+<li>
+<div class="practice-steps__number">01</div>
+<div class="practice-steps__body">
+<h3>Проверь три ширины</h3>
+<ol>
+<li>Открой страницу примерно на 1200, 768 и 360 px.</li>
+<li>Найди горизонтальную прокрутку, обрезанный текст и тесные действия.</li>
+<li>Запиши проблемы до внесения изменений.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> Есть конкретный список мест и условий, в которых возникает дефект.</p>
+</div>
+</div>
+</li>
+<li>
+<div class="practice-steps__number">02</div>
+<div class="practice-steps__body">
+<h3>Сделай размеры гибкими</h3>
+<ol>
+<li>Добавь max-width: 100% изображениям.</li>
+<li>Замени критичные фиксированные ширины на %, min(), max-width или flex.</li>
+<li>Разреши перенос текста и элементов навигации.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> Содержимое не выходит за границы экрана на 360 px.</p>
+</div>
+</div>
+</li>
+<li>
+<div class="practice-steps__number">03</div>
+<div class="practice-steps__body">
+<h3>Добавь один осмысленный медиазапрос</h3>
+<ol>
+<li>Определи ширину, на которой текущая сетка перестаёт работать.</li>
+<li>Перестрой несколько колонок в одну или измени направление flex.</li>
+<li>Не скрывай важное содержание только ради компактности.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> После перестройки порядок чтения остаётся логичным.</p>
+</div>
+</div>
+</li>
+<li>
+<div class="practice-steps__number">04</div>
+<div class="practice-steps__body">
+<h3>Пройди страницу клавиатурой</h3>
+<ol>
+<li>Не используй мышь: нажимай Tab и Shift+Tab.</li>
+<li>Убедись, что фокус заметен и движется в ожидаемом порядке.</li>
+<li>Активируй ссылки и кнопки клавишами Enter или Space.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> Основное действие выполняется без мыши, а текущий элемент всегда виден.</p>
+</div>
+</div>
+</li>
+<li>
+<div class="practice-steps__number">05</div>
+<div class="practice-steps__body">
+<h3>Проверь содержание в сложных условиях</h3>
+<ol>
+<li>Увеличь масштаб браузера до 200%.</li>
+<li>Проверь alt, заголовки, тексты ссылок и контраст.</li>
+<li>Попроси партнёра повторить основной сценарий и перепроверь исправления.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> Есть хотя бы одно исправление с описанным влиянием и результатом повторной проверки.</p>
+</div>
+</div>
+</li>
+</ol>
+<div class="result-levels">
+<div>
+<span>Сначала — обязательный минимум</span><h3>Базовый результат</h3>
+<ul class="plain-checks">
+<li>Нет горизонтальной прокрутки при ширине около 360 пикселей.</li>
+<li>Сетка перестраивается, а текст не становится слишком мелким.</li>
+<li>Фокус клавиатуры заметен.</li>
+<li>Заголовки, подписи и alt передают смысл.</li>
+</ul>
+</div>
+<div>
+<span>Только если минимум уже готов</span><h3>Задание со звёздочкой</h3>
+<p>Добавь поддержку prefers-reduced-motion и проверь страницу при масштабе 200%.</p>
+</div>
+</div></section><section class="lesson-block" aria-labelledby="mistakes-title"><p class="section-index">04 · если что-то пошло не так</p>
+<h2 id="mistakes-title">Типичные ошибки и точные исправления</h2>
+<div class="mistake-list">
+<article><h3>На мобильном экране появляется горизонтальная прокрутка</h3>
+<dl>
+<div>
+<dt>Почему так происходит</dt>
+<dd>фиксированная ширина, 100vw с отступами или слишком длинное содержимое</dd>
+</div>
+<div>
+<dt>Что сделать</dt>
+<dd>найти конкретный выходящий элемент и сделать его размер гибким</dd>
+</div>
+</dl></article><article><h3>outline: none убирает рамку фокуса</h3>
+<dl>
+<div>
+<dt>Почему так происходит</dt>
+<dd>дизайн удалил единственный видимый указатель клавиатуры</dd>
+</div>
+<div>
+<dt>Что сделать</dt>
+<dd>вернуть outline или создать контрастное состояние :focus-visible</dd>
+</div>
+</dl></article><article><h3>Каждому изображению задан alt="картинка"</h3>
+<dl>
+<div>
+<dt>Почему так происходит</dt>
+<dd>описание не передаёт смысл</dd>
+</div>
+<div>
+<dt>Что сделать</dt>
+<dd>описать функцию изображения, а декоративному дать пустой alt</dd>
+</div>
+</dl></article><article><h3>Медиазапросы добавляются под отдельные устройства</h3>
+<dl>
+<div>
+<dt>Почему так происходит</dt>
+<dd>решение привязано к моделям, а не к поведению макета</dd>
+</div>
+<div>
+<dt>Что сделать</dt>
+<dd>выбирать точку перестройки там, где содержимое перестаёт помещаться</dd>
+</div>
+</dl></article>
+</div></section><section class="lesson-block" aria-labelledby="help-title"><p class="section-index">05 · помощь без готового ответа</p>
+<h2 id="help-title">Открывай подсказки по одной</h2>
+<p class="section-lead">Начни с вопроса. Алгоритм открывай, если не помогло. Готовая опора нужна только после собственной попытки.</p>
+<div class="help-stack help-stack--large">
+<details><summary><span>Уровень 1</span>Найди причину</summary><p>Какой конкретный элемент шире экрана? Не уменьшай всё сразу.</p></details><details><summary><span>Уровень 2</span>Алгоритм</summary><p>Проверка ширины → локализация блока → гибкая ширина → перестройка сетки → повторная проверка.</p></details><details><summary><span>Уровень 3</span>Медиазапрос</summary><p>@media (max-width: 700px) { .cards { grid-template-columns: 1fr; } }</p></details>
+</div></section><section id="check" class="lesson-block" aria-labelledby="check-title"><p class="section-index">06 · контроль качества</p>
+<h2 id="check-title">Самопроверка перед сохранением</h2>
+<p class="section-lead">Отметка означает не «я читал этот пункт», а «я выполнил проверку и могу показать результат».</p>
+<div class="interactive-checklist">
+<div class="interactive-checklist__summary" aria-live="polite">
+<div>
+<strong>Загрузка…</strong><span>критериев подтверждено</span>
+</div>
+<div class="mini-progress" role="progressbar" aria-label="Выполнение самопроверки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div>
+</div>
+<ul>
+<li>
+<input id="check-responsive-accessible-0" type="checkbox"><label for="check-responsive-accessible-0">Основное содержание доступно на телефоне.</label>
+</li>
+<li>
+<input id="check-responsive-accessible-1" type="checkbox"><label for="check-responsive-accessible-1">Кнопки и ссылки не накладываются друг на друга.</label>
+</li>
+<li>
+<input id="check-responsive-accessible-2" type="checkbox"><label for="check-responsive-accessible-2">Фокус не удалён через outline: none.</label>
+</li>
+<li>
+<input id="check-responsive-accessible-3" type="checkbox"><label for="check-responsive-accessible-3">Контраст текста достаточен для чтения.</label>
+</li>
+<li>
+<input id="check-responsive-accessible-4" type="checkbox"><label for="check-responsive-accessible-4">Анимация не мешает и может быть уменьшена.</label>
+</li>
+</ul>
+<p class="local-note">Отметки хранятся только в этом браузере и не передаются на сайт.</p>
+</div></section><section class="lesson-block" aria-labelledby="files-title"><p class="section-index">07 · порядок в проекте</p>
+<h2 id="files-title">Что должно остаться после занятия</h2>
+<div class="file-manifest">
+<div>
+<code>styles.css</code><p>гибкие размеры, медиазапрос и видимый фокус</p>
+</div>
+<div>
+<code>accessibility-audit.txt</code><p>барьеры, влияние, исправления и повторная проверка</p>
+</div>
+<div>
+<code>checkpoints/checkpoint-05-accessible/</code><p>адаптивная и проверенная версия</p>
+</div>
+</div></section><section id="notebook" class="lesson-block" aria-labelledby="notebook-title"><p class="section-index">08 · зафиксировать решения</p>
+<h2 id="notebook-title">Заполни рабочую тетрадь</h2>
+<p class="section-lead">Записи пригодятся при следующем занятии и на защите. Они сохраняются только в браузере — скачай файл в папку проекта.</p>
+<div class="lesson-notebook">
+<div class="lesson-notebook__head">
+<div>
+<span>Рабочая тетрадь</span><strong>Загрузка записей…</strong>
+</div>
+<p>Ответы сохраняются автоматически только на этом устройстве.</p>
+</div>
+<div class="lesson-notebook__fields">
+<label><strong>Условие проверки</strong><span>На какой ширине, масштабе или способе управления возникла проблема?</span><textarea rows="4"></textarea></label><label><strong>Барьер</strong><span>Что именно не смог бы получить или выполнить пользователь?</span><textarea rows="4"></textarea></label><label><strong>Исправление</strong><span>Какое изменение внесено и почему?</span><textarea rows="4"></textarea></label><label><strong>Повторная проверка</strong><span>Как подтверждено, что барьер устранён?</span><textarea rows="4"></textarea></label>
+</div>
+<div class="lesson-notebook__actions"><button class="button button-primary" type="button">Скачать мои записи</button></div>
+</div></section><section class="lesson-block" aria-labelledby="career-title"><p class="section-index">09 · профессиональная рефлексия</p>
+<h2 id="career-title">Что именно ты сегодня попробовал</h2>
+<div class="career-reflection">
+<div>
+<span>Действия из реальной проектной работы</span><p>адаптация интерфейса, аудит доступности, приоритизация барьеров и повторное тестирование</p>
+</div>
+<blockquote>Было ли тебе интересно находить проблемы, которые автор страницы сначала не замечал?</blockquote>
+</div>
+<ol class="question-list">
+<li>Какой дефект был незаметен на большом экране?</li>
+<li>Что показала клавиатурная проверка?</li>
+<li>Как изменилось понимание ответственности автора интерфейса?</li>
+</ol>
+<p class="boundary-note">Ответы описывают твой опыт на этом занятии. Они не определяют способности, профессиональную пригодность или окончательный выбор профессии.</p></section><section id="finish" class="lesson-finish" aria-labelledby="finish-title"><div>
+<p class="eyebrow">Контрольная версия</p>
+<h2 id="finish-title">Сохрани результат и только затем продолжай</h2>
+<p>Создай копию папки с названием <code>checkpoint-05-accessibility</code>. Не изменяй её после сохранения: это снимок результата занятия.</p>
+</div>
+<button class="button completion-button " type="button">Отметить занятие пройденным</button></section><nav class="workshop-nav" aria-label="Переход между занятиями"><a href="../css-layout/index.html"><small>Предыдущее занятие</small><span>4. CSS и сетка</span></a><a href="../javascript-interaction/index.html"><small>Следующее занятие</small><span>6. JavaScript-сценарий</span></a></nav></article><aside class="lesson-side" aria-label="Навигация и помощь"><div class="lesson-side__nav">
+<p>На этой странице</p>
+<a href="#start">Подготовка</a><a href="#theory">Короткая теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#notebook">Рабочая тетрадь</a><a href="#finish">Контрольная версия</a>
+</div>
+<div class="lesson-side__card">
+<p class="eyebrow">Офлайн-вариант</p>
+<p>Изменение ширины окна браузера и клавиатурная проверка выполняются полностью локально.</p>
+</div>
+<div class="lesson-side__card lesson-resource-links">
+<p class="eyebrow">Материалы занятия</p>
+<a href="../../downloads/v3/presentations/MK05_responsive_accessibility.pptx" download="">Презентация · PPTX</a><a href="../../downloads/v3/Tekhnologicheskie_karty_8_master_klassov.docx" download="">Технологические карты · DOCX</a><a href="../../downloads/v3/Tekhnologicheskie_karty_8_master_klassov.pdf" download="">Версия для печати · PDF</a>
+</div>
+<div class="lesson-side__card">
+<p class="eyebrow">Как попросить помощь</p>
+<ol>
+<li>Назови ожидаемый результат.</li>
+<li>Покажи последний рабочий шаг.</li>
+<li>Опиши, что получилось фактически.</li>
+</ol>
+</div>
+<a class="button button-quiet" href="../../handbook/index.html">Открыть справочник</a></aside>
+</div></section></main><footer class="site-footer"><div class="shell footer-grid">
+<div>
+<a class="brand brand-footer" href="../../index.html"><span aria-hidden="true">&lt;/&gt;</span><strong>Веб-проект</strong></a><p>Информационно-методический сайт серии профориентационных мастер-классов по веб-технологиям для учащихся 8–9 классов.</p>
+</div>
+<div>
+<h2>Разделы</h2>
+<a href="../../program/index.html">О программе</a><a href="../index.html">Все занятия</a><a href="../../examples/index.html">Примеры</a><a href="../../about-kit/index.html">О комплекте</a>
+</div>
+<div>
+<h2>Важно</h2>
+<p>Материалы помогают осмыслить первый опыт, но не используются для профотбора и не определяют способности учащегося.</p>
+</div>
+</div>
+<div class="shell footer-bottom">
+<span>Комплект 3.0 · 31 июля 2026</span><span>Разработчик: Федосеев Павел Алексеевич</span>
+</div></footer><script src="../../assets/site.js" defer></script>
+</body>
+</html>

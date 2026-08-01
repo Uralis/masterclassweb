@@ -1,846 +1,226 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Серия мастер‑классов по веб‑технологиям</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #2180d9;
-            --secondary: #ff9800;
-            --success: #4caf50;
-            --accent: #9c27b0;
-            --dark: #1a1a1a;
-            --light: #f5f5f5;
-            --text: #333;
-            --text-light: #666;
-            --border: #ddd;
-            --spacing-sm: 8px;
-            --spacing-md: 16px;
-            --spacing-lg: 32px;
-            --radius: 8px;
-            --shadow: 0 2px 8px rgba(0,0,0,0.1);
-            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6;
-            color: var(--text);
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            min-height: 100vh;
-        }
-
-        /* Header */
-        header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-            color: white;
-            padding: var(--spacing-lg) var(--spacing-md);
-            text-align: center;
-            box-shadow: var(--shadow-lg);
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            margin-bottom: var(--spacing-sm);
-            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-
-        header p {
-            font-size: 1.1rem;
-            opacity: 0.9;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* Container */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: var(--spacing-lg) var(--spacing-md);
-        }
-
-        /* Navigation */
-        nav {
-            background: white;
-            padding: var(--spacing-md);
-            border-radius: var(--radius);
-            margin-bottom: var(--spacing-lg);
-            box-shadow: var(--shadow);
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: var(--spacing-md);
-        }
-
-        nav a {
-            color: var(--primary);
-            text-decoration: none;
-            padding: 8px 16px;
-            border-radius: var(--radius);
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
-
-        nav a:hover {
-            background: var(--light);
-            color: var(--accent);
-            transform: translateY(-2px);
-        }
-
-        /* Section: About */
-        .about {
-            background: white;
-            padding: var(--spacing-lg);
-            border-radius: var(--radius);
-            margin-bottom: var(--spacing-lg);
-            box-shadow: var(--shadow);
-        }
-
-        .about h2 {
-            color: var(--primary);
-            margin-bottom: var(--spacing-md);
-            font-size: 1.8rem;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: var(--spacing-lg);
-            margin-top: var(--spacing-md);
-        }
-
-        .stat-card {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-            color: white;
-            padding: var(--spacing-lg);
-            border-radius: var(--radius);
-            text-align: center;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s ease;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .stat-card h3 {
-            font-size: 2rem;
-            margin-bottom: var(--spacing-sm);
-        }
-
-        .stat-card p {
-            opacity: 0.9;
-        }
-
-        /* Master Classes Grid */
-        .masterclasses {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: var(--spacing-lg);
-            margin-bottom: var(--spacing-lg);
-        }
-
-        .mk-card {
-            background: white;
-            border-radius: var(--radius);
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .mk-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .mk-card-header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: white;
-            padding: var(--spacing-lg);
-            text-align: center;
-            position: relative;
-        }
-
-        .mk-number {
-            display: inline-block;
-            background: rgba(255,255,255,0.2);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            line-height: 40px;
-            font-weight: bold;
-            margin-bottom: var(--spacing-sm);
-        }
-
-        .mk-card-header h3 {
-            font-size: 1.3rem;
-            margin-bottom: var(--spacing-sm);
-        }
-
-        .mk-duration {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        .mk-card-body {
-            padding: var(--spacing-lg);
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .mk-content {
-            display: flex;
-            gap: var(--spacing-lg);
-            margin-bottom: var(--spacing-md);
-        }
-
-        .mk-icon {
-            font-size: 2.5rem;
-            min-width: 60px;
-            text-align: center;
-            opacity: 0.7;
-        }
-
-        .mk-details h4 {
-            color: var(--primary);
-            margin-bottom: var(--spacing-sm);
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .mk-details p {
-            color: var(--text-light);
-            font-size: 0.95rem;
-            margin-bottom: var(--spacing-sm);
-        }
-
-        .mk-topics {
-            list-style: none;
-            margin: var(--spacing-md) 0;
-        }
-
-        .mk-topics li {
-            padding: 4px 0;
-            color: var(--text-light);
-            font-size: 0.9rem;
-            position: relative;
-            padding-left: 20px;
-        }
-
-        .mk-topics li:before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: var(--success);
-            font-weight: bold;
-        }
-
-        .mk-result {
-            background: linear-gradient(135deg, var(--success) 0%, #66bb6a 100%);
-            color: white;
-            padding: var(--spacing-md);
-            border-radius: var(--radius);
-            margin-top: auto;
-            text-align: center;
-            font-weight: 500;
-            font-size: 0.95rem;
-        }
-
-        .mk-links {
-            display: flex;
-            gap: var(--spacing-md);
-            margin-top: var(--spacing-md);
-        }
-
-        .mk-link {
-            flex: 1;
-            padding: 10px;
-            background: var(--light);
-            border: 2px solid var(--border);
-            border-radius: var(--radius);
-            text-align: center;
-            text-decoration: none;
-            color: var(--primary);
-            font-weight: 500;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .mk-link:hover {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-
-        /* Progress Bar */
-        .progress-section {
-            background: white;
-            padding: var(--spacing-lg);
-            border-radius: var(--radius);
-            margin-bottom: var(--spacing-lg);
-            box-shadow: var(--shadow);
-        }
-
-        .progress-section h2 {
-            color: var(--primary);
-            margin-bottom: var(--spacing-md);
-        }
-
-        .progress-track {
-            display: flex;
-            gap: var(--spacing-sm);
-            flex-wrap: wrap;
-        }
-
-        .progress-step {
-            flex: 1;
-            min-width: 60px;
-            height: 40px;
-            background: var(--light);
-            border-radius: var(--radius);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            color: var(--text-light);
-            position: relative;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 2px solid var(--border);
-        }
-
-        .progress-step:hover {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-
-        .progress-step.completed {
-            background: var(--success);
-            color: white;
-            border-color: var(--success);
-        }
-
-        /* Resources Section */
-        .resources {
-            background: white;
-            padding: var(--spacing-lg);
-            border-radius: var(--radius);
-            margin-bottom: var(--spacing-lg);
-            box-shadow: var(--shadow);
-        }
-
-        .resources h2 {
-            color: var(--primary);
-            margin-bottom: var(--spacing-lg);
-        }
-
-        .resource-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: var(--spacing-lg);
-        }
-
-        .resource-card {
-            background: linear-gradient(135deg, var(--light) 0%, #f0f0f0 100%);
-            padding: var(--spacing-lg);
-            border-radius: var(--radius);
-            text-align: center;
-            border: 2px solid transparent;
-            transition: all 0.3s ease;
-        }
-
-        .resource-card:hover {
-            border-color: var(--primary);
-            background: white;
-        }
-
-        .resource-card h3 {
-            color: var(--primary);
-            margin-bottom: var(--spacing-md);
-            font-size: 1.1rem;
-        }
-
-        .resource-card a {
-            display: inline-block;
-            color: var(--secondary);
-            text-decoration: none;
-            padding: 8px 16px;
-            background: var(--light);
-            border-radius: var(--radius);
-            transition: all 0.3s ease;
-            margin-top: var(--spacing-md);
-            font-weight: 500;
-        }
-
-        .resource-card a:hover {
-            background: var(--secondary);
-            color: white;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--dark);
-            color: white;
-            text-align: center;
-            padding: var(--spacing-lg);
-            margin-top: var(--spacing-lg);
-        }
-
-        footer p {
-            margin: var(--spacing-sm) 0;
-        }
-
-        footer a {
-            color: var(--secondary);
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 1.8rem;
-            }
-
-            header p {
-                font-size: 1rem;
-            }
-
-            .masterclasses {
-                grid-template-columns: 1fr;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-
-            nav {
-                flex-direction: column;
-                gap: var(--spacing-sm);
-            }
-
-            nav a {
-                width: 100%;
-                text-align: center;
-            }
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .mk-card {
-            animation: fadeInUp 0.5s ease forwards;
-        }
-
-        .mk-card:nth-child(1) { animation-delay: 0.1s; }
-        .mk-card:nth-child(2) { animation-delay: 0.2s; }
-        .mk-card:nth-child(3) { animation-delay: 0.3s; }
-        .mk-card:nth-child(4) { animation-delay: 0.4s; }
-        .mk-card:nth-child(5) { animation-delay: 0.5s; }
-        .mk-card:nth-child(6) { animation-delay: 0.6s; }
-        .mk-card:nth-child(7) { animation-delay: 0.7s; }
-        .mk-card:nth-child(8) { animation-delay: 0.8s; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Веб-проект: от задачи до защиты</title>
+<meta name="description" content="Информационно-методический сайт серии профориентационных мастер-классов по веб-технологиям для учащихся 8–9 классов.">
+<link rel="shortcut icon" href="favicon.svg">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/styles.css">
 </head>
-<body>
-    <header>
-        <h1>🚀 Серия мастер‑классов по веб‑технологиям</h1>
-        <p>Профориентационная программа для учащихся 8–9 классов</p>
-    </header>
-
-    <div class="container">
-        <!-- Navigation -->
-        <nav>
-            <a href="#about">О программе</a>
-            <a href="#masterclasses">Мастер‑классы</a>
-            <a href="#progress">Прогресс</a>
-            <a href="#resources">Ресурсы</a>
-            <a href="#contacts">Контакты</a>
-        </nav>
-
-        <!-- About Section -->
-        <section id="about" class="about">
-            <h2>📖 О программе</h2>
-            <p>Эта серия из 8 взаимосвязанных мастер‑классов разработана для учащихся 8–9 классов, желающих познакомиться с миром веб‑разработки и профессиями в IT‑сфере.</p>
-            
-            <div class="about-grid">
-                <div class="stat-card">
-                    <h3>8</h3>
-                    <p>Мастер‑классов</p>
-                </div>
-                <div class="stat-card">
-                    <h3>16</h3>
-                    <p>Академических часов</p>
-                </div>
-                <div class="stat-card">
-                    <h3>1</h3>
-                    <p>Готовый веб‑проект</p>
-                </div>
-                <div class="stat-card">
-                    <h3>∞</h3>
-                    <p>Новых навыков</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Progress Section -->
-        <section id="progress" class="progress-section">
-            <h2>📊 Твой путь обучения</h2>
-            <div class="progress-track">
-                <div class="progress-step completed">1</div>
-                <div class="progress-step">2</div>
-                <div class="progress-step">3</div>
-                <div class="progress-step">4</div>
-                <div class="progress-step">5</div>
-                <div class="progress-step">6</div>
-                <div class="progress-step">7</div>
-                <div class="progress-step">8</div>
-            </div>
-        </section>
-
-        <!-- Master Classes -->
-        <section id="masterclasses">
-            <h2 style="text-align: center; color: var(--primary); margin-bottom: var(--spacing-lg); font-size: 2rem;">🎓 Мастер‑классы</h2>
-            
-            <div class="masterclasses">
-                <!-- Мастер‑класс 1 -->
-                <div class="mk-card">
-                    <div class="mk-card-header">
-                        <div class="mk-number">1️⃣</div>
-                        <h3>Введение в веб‑профессии</h3>
-                        <div class="mk-duration">90 минут</div>
-                    </div>
-                    <div class="mk-card-body">
-                        <div class="mk-content">
-                            <div class="mk-icon">💼</div>
-                            <div class="mk-details">
-                                <h4>Что изучим</h4>
-                                <ul class="mk-topics">
-                                    <li>Обзор IT‑профессий</li>
-                                    <li>Роли в веб‑команде</li>
-                                    <li>Карьерные перспективы</li>
-                                    <li>Профдиагностика</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="mk-result">Определи свой IT‑профиль! 🎯</div>
-                        <div class="mk-links">
-                            <a href="mk1-index.html" class="mk-link">📚 Материалы</a>
-                            <a href="mk1-index.html#quiz" class="mk-link">🎯 Тест</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Мастер‑класс 2 -->
-                <div class="mk-card">
-                    <div class="mk-card-header">
-                        <div class="mk-number">2️⃣</div>
-                        <h3>Основы HTML</h3>
-                        <div class="mk-duration">90 минут</div>
-                    </div>
-                    <div class="mk-card-body">
-                        <div class="mk-content">
-                            <div class="mk-icon">&lt;/&gt;</div>
-                            <div class="mk-details">
-                                <h4>Что создадим</h4>
-                                <ul class="mk-topics">
-                                    <li>HTML‑документ</li>
-                                    <li>Базовые теги</li>
-                                    <li>Структура страницы</li>
-                                    <li>Первая визитка!</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="mk-result">Твоя первая HTML‑страница 🌐</div>
-                        <div class="mk-links">
-                            <a href="mk2-index.html" class="mk-link">📚 Теория</a>
-                            <a href="mk2-index.html#tasks" class="mk-link">✍️ Задания</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Мастер‑класс 3 -->
-                <div class="mk-card">
-                    <div class="mk-card-header">
-                        <div class="mk-number">3️⃣</div>
-                        <h3>CSS: Стилизация</h3>
-                        <div class="mk-duration">90 минут</div>
-                    </div>
-                    <div class="mk-card-body">
-                        <div class="mk-content">
-                            <div class="mk-icon">🎨</div>
-                            <div class="mk-details">
-                                <h4>Что оформим</h4>
-                                <ul class="mk-topics">
-                                    <li>CSS селекторы</li>
-                                    <li>Цвета и шрифты</li>
-                                    <li>Блочная модель</li>
-                                    <li>Красивая визитка!</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="mk-result">Стильная страница 💅</div>
-                        <div class="mk-links">
-                            <a href="mk3-index.html" class="mk-link">🎨 Примеры</a>
-                            <a href="mk3-index.html#tasks" class="mk-link">🖌️ Создай стиль</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Мастер‑класс 4 -->
-                <div class="mk-card">
-                    <div class="mk-card-header">
-                        <div class="mk-number">4️⃣</div>
-                        <h3>JavaScript: Интерактивность</h3>
-                        <div class="mk-duration">90 минут</div>
-                    </div>
-                    <div class="mk-card-body">
-                        <div class="mk-content">
-                            <div class="mk-icon">⚡</div>
-                            <div class="mk-details">
-                                <h4>Что запрограммим</h4>
-                                <ul class="mk-topics">
-                                    <li>Переменные и условия</li>
-                                    <li>Обработчики событий</li>
-                                    <li>Изменение DOM</li>
-                                    <li>Интерактивная визитка!</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="mk-result">Живая страница 🎬</div>
-                        <div class="mk-links">
-                            <a href="mk4-index.html" class="mk-link">⚙️ Теория</a>
-                            <a href="mk4-index.html#tasks" class="mk-link">💻 Кодируй</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Мастер‑класс 5 -->
-                <div class="mk-card">
-                    <div class="mk-card-header">
-                        <div class="mk-number">5️⃣</div>
-                        <h3>Адаптивный дизайн</h3>
-                        <div class="mk-duration">90 минут</div>
-                    </div>
-                    <div class="mk-card-body">
-                        <div class="mk-content">
-                            <div class="mk-icon">📱</div>
-                            <div class="mk-details">
-                                <h4>Что адаптируем</h4>
-                                <ul class="mk-topics">
-                                    <li>Viewport и медиазапросы</li>
-                                    <li>Относительные единицы</li>
-                                    <li>Мобильный дизайн</li>
-                                    <li>Тестирование DevTools</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="mk-result">Работает везде! 📲</div>
-                        <div class="mk-links">
-                            <a href="mk5-index.html" class="mk-link">📖 Учебник</a>
-                            <a href="mk5-index.html#tasks" class="mk-link">🔧 Адаптируй</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Мастер‑класс 6 -->
-                <div class="mk-card">
-                    <div class="mk-card-header">
-                        <div class="mk-number">6️⃣</div>
-                        <h3>Графические редакторы</h3>
-                        <div class="mk-duration">90 минут</div>
-                    </div>
-                    <div class="mk-card-body">
-                        <div class="mk-content">
-                            <div class="mk-icon">🖼️</div>
-                            <div class="mk-details">
-                                <h4>Что создадим</h4>
-                                <ul class="mk-topics">
-                                    <li>Figma/Canva базы</li>
-                                    <li>Иконки и баннеры</li>
-                                    <li>Цветовые схемы</li>
-                                    <li>UI‑элементы</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="mk-result">Красивый UI 🌈</div>
-                        <div class="mk-links">
-                            <a href="mk6-index.html" class="mk-link">🎬 Туториалы</a>
-                            <a href="mk6-index.html#tasks" class="mk-link">✨ Дизайнь</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Мастер‑класс 7 -->
-                <div class="mk-card">
-                    <div class="mk-card-header">
-                        <div class="mk-number">7️⃣</div>
-                        <h3>Публикация в сети</h3>
-                        <div class="mk-duration">90 минут</div>
-                    </div>
-                    <div class="mk-card-body">
-                        <div class="mk-content">
-                            <div class="mk-icon">☁️</div>
-                            <div class="mk-details">
-                                <h4>Что опубликуем</h4>
-                                <ul class="mk-topics">
-                                    <li>GitHub базы</li>
-                                    <li>GitHub Pages</li>
-                                    <li>Домены и хостинг</li>
-                                    <li>Твой URL!</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="mk-result">В интернете! 🌍</div>
-                        <div class="mk-links">
-                            <a href="mk7-index.html" class="mk-link">📖 Гайд</a>
-                            <a href="mk7-index.html#tasks" class="mk-link">🚀 Выложи</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Мастер‑класс 8 -->
-                <div class="mk-card">
-                    <div class="mk-card-header">
-                        <div class="mk-number">8️⃣</div>
-                        <h3>Защита проектов</h3>
-                        <div class="mk-duration">90 минут</div>
-                    </div>
-                    <div class="mk-card-body">
-                        <div class="mk-content">
-                            <div class="mk-icon">🏆</div>
-                            <div class="mk-details">
-                                <h4>Что демонстрируем</h4>
-                                <ul class="mk-topics">
-                                    <li>Презентация проекта</li>
-                                    <li>Демонстрация сайта</li>
-                                    <li>Рефлексия опыта</li>
-                                    <li>Сертификат!</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="mk-result">Ты – веб‑разработчик! 👨‍💻</div>
-                        <div class="mk-links">
-                            <a href="mk8-index.html" class="mk-link">🎓 Финал</a>
-                            <a href="mk8-index.html#gallery" class="mk-link">🖼️ Галерея</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Resources Section -->
-        <section id="resources" class="resources">
-            <h2>🛠️ Ресурсы и инструменты</h2>
-            <div class="resource-grid">
-                <div class="resource-card">
-                    <h3>💻 Редакторы кода</h3>
-                    <p>VS Code, Sublime Text, CodePen</p>
-                    <a href="https://code.visualstudio.com" target="_blank">Перейти →</a>
-                </div>
-                <div class="resource-card">
-                    <h3>🎨 Дизайн инструменты</h3>
-                    <p>Figma, Canva, Adobe XD</p>
-                    <a href="https://figma.com" target="_blank">Перейти →</a>
-                </div>
-                <div class="resource-card">
-                    <h3>📚 Документация</h3>
-                    <p>MDN Web Docs, W3Schools</p>
-                    <a href="https://developer.mozilla.org" target="_blank">Перейти →</a>
-                </div>
-                <div class="resource-card">
-                    <h3>☁️ Хостинг</h3>
-                    <p>GitHub Pages, Netlify, Vercel</p>
-                    <a href="https://github.com" target="_blank">Перейти →</a>
-                </div>
-                <div class="resource-card">
-                    <h3>👥 Сообщества</h3>
-                    <p>Stack Overflow, Dev.to, Reddit</p>
-                    <a href="https://dev.to" target="_blank">Перейти →</a>
-                </div>
-                <div class="resource-card">
-                    <h3>🎓 Курсы</h3>
-                    <p>FreeCodeCamp, Codecademy, Udemy</p>
-                    <a href="https://freecodecamp.org" target="_blank">Перейти →</a>
-                </div>
-            </div>
-        </section>
-    </div>
-
-    <footer id="contacts">
-        <p><strong>Серия мастер‑классов по веб‑технологиям</strong></p>
-        <p>Профориентационная программа для учащихся 8–9 классов</p>
-        <p>📧 <a href="mailto:apvru26@gmail.com">apvru26@gmail.com</a></p>
-        <p style="margin-top: var(--spacing-lg); font-size: 0.9rem; opacity: 0.7;">
-            © 2025 Все права защищены | Создано для школьников, желающих познакомиться с веб‑разработкой
-        </p>
-    </footer>
-
-    <script>
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-        });
-
-        // Interactive progress steps
-        document.querySelectorAll('.progress-step').forEach((step, index) => {
-            step.addEventListener('click', function() {
-                console.log(`Переход к мастер‑классу ${index + 1}`);
-                window.location.href = `mk${index + 1}-index.html`;
-            });
-        });
-
-        // Add animation on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.mk-card').forEach(card => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(20px)';
-            card.style.transition = 'all 0.5s ease';
-            observer.observe(card);
-        });
-    </script>
+<body data-root-prefix="" data-page="index.html">
+<a class="skip-link" href="#main-content">Перейти к содержанию</a><header class="site-header"><div class="shell header-inner">
+<a class="brand" aria-label="Веб-проект — на главную" href="index.html"><span aria-hidden="true">&lt;/&gt;</span><span class="brand-copy"><strong>Веб-проект</strong><small>8 практических занятий</small></span></a><nav class="desktop-nav" aria-label="Основная навигация"><a href="workshops/index.html">Маршрут</a><a href="handbook/index.html">Справочник</a><a href="students/index.html">Рабочая тетрадь</a><a href="teachers/index.html">Педагогу</a><a href="downloads/index.html">Скачать</a></nav><details class="mobile-menu"><summary>Меню</summary><nav aria-label="Мобильная навигация"><a href="workshops/index.html">Маршрут</a><a href="handbook/index.html">Справочник</a><a href="students/index.html">Рабочая тетрадь</a><a href="teachers/index.html">Педагогу</a><a href="downloads/index.html">Скачать</a><a href="diagnostics/index.html">Диагностика</a><a href="safety/index.html">Безопасность</a></nav></details>
+</div></header><main id="main-content"><section class="student-hero"><div class="shell student-hero__grid">
+<div class="student-hero__copy">
+<p class="eyebrow">Для учащихся 8–9 классов · опыт не требуется</p>
+<h1>Собери первый<span>веб-проект по шагам</span>
+</h1>
+<p class="student-hero__official">Серия «Веб-проект: от задачи пользователя до защиты решения»</p>
+<p class="student-hero__lead">За восемь практических занятий ты пройдёшь путь небольшой веб-команды: уточнишь задачу, создашь прототип, соберёшь страницу, добавишь интерактивность, проверишь и объяснишь свои решения.</p>
+<div class="student-hero__facts" aria-label="Формат программы">
+<div>
+<strong>8</strong><span>занятий</span>
+</div>
+<div>
+<strong>90</strong><span>минут каждое</span>
+</div>
+<div>
+<strong>1</strong><span>целостный проект</span>
+</div>
+</div>
+<div class="button-row">
+<a class="button button-primary" href="workshops/index.html">Посмотреть маршрут</a><a class="button button-quiet" href="handbook/index.html">Открыть справочник</a>
+</div>
+</div>
+<section class="resume-card" id="resume-learning" aria-labelledby="resume-title">
+              <div class="resume-card__status">
+<span>0/8</span><p>Твой маршрут ещё не начат</p>
+</div>
+              <div class="resume-card__bar" role="progressbar" aria-label="Прогресс по занятиям" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div>
+              <p class="resume-card__kicker">Первый шаг</p>
+              <h2 id="resume-title">1. Веб-команда и проектный бриф</h2>
+              <p>Согласованный и безопасный проектный бриф</p>
+              <a class="button button-primary" href="workshops/project-brief/index.html">Начать занятие</a>
+              <a class="resume-card__all" href="workshops/index.html">Посмотреть все восемь занятий</a>
+            </section>
+</div></section><section class="quick-orientation" aria-label="Быстрый выбор раздела"><div class="shell quick-orientation__grid">
+<div>
+<span aria-hidden="true">→</span><div>
+<strong>Я выполняю проект</strong><p>Открой занятие, сделай шаги и сохрани контрольную версию.</p>
+</div>
+<a href="workshops/index.html">К маршруту</a>
+</div>
+<div>
+<span aria-hidden="true">?</span><div>
+<strong>Мне нужно объяснение</strong><p>Найди термин, пример, алгоритм отладки или связь технологий.</p>
+</div>
+<a href="handbook/index.html">В справочник</a>
+</div>
+<div>
+<span aria-hidden="true">▣</span><div>
+<strong>Я провожу занятия</strong><p>Открой паспорт, сценарии, диагностику и материалы педагога.</p>
+</div>
+<a href="teachers/index.html">Педагогу</a>
+</div>
+</div></section><section class="section section-paper" aria-labelledby="result-title"><div class="shell">
+<div class="section-heading split-heading">
+<div>
+<p class="eyebrow">Что окажется в папке проекта</p>
+<h2 id="result-title">Не набор упражнений, а история решений</h2>
+</div>
+<p>После каждого занятия остаётся проверяемая контрольная точка. Благодаря ей можно увидеть, как первоначальная идея превратилась в работающую страницу.</p>
+</div>
+<ol class="project-results">
+<li>
+<span>01</span><div>
+<h3>Задача</h3>
+<p>бриф с понятной аудиторией и безопасной темой</p>
+</div>
+</li>
+<li>
+<span>02</span><div>
+<h3>Проектирование</h3>
+<p>проверенный прототип и визуальная система</p>
+</div>
+</li>
+<li>
+<span>03</span><div>
+<h3>Разработка</h3>
+<p>HTML, CSS и один полезный JavaScript-сценарий</p>
+</div>
+</li>
+<li>
+<span>04</span><div>
+<h3>Качество</h3>
+<p>мобильная версия, отчёт о тестировании и защита</p>
+</div>
+</li>
+</ol>
+</div></section><section class="section home-route" aria-labelledby="route-title"><div class="shell">
+<div class="section-heading">
+<p class="eyebrow">Маршрут из восьми встреч</p>
+<h2 id="route-title">На каждом занятии понятно: что сделать и что сохранить</h2>
+<p>Карточка показывает роль и контрольный результат. Внутри — короткая теория, подробная практика, типичные ошибки, подсказки, самопроверка и рабочая тетрадь с локальным сохранением.</p>
+</div>
+<ol class="route-cards">
+<li><a href="workshops/project-brief/index.html"><div class="route-cards__top">
+<span>01</span><small>Координатор проекта</small>
+</div>
+<h3>Бриф и веб-команда</h3>
+<p>Согласованный и безопасный проектный бриф</p>
+<strong>Открыть занятие <span aria-hidden="true">→</span></strong></a></li>
+<li><a href="workshops/ux-ui-prototype/index.html"><div class="route-cards__top">
+<span>02</span><small>UX/UI-дизайнер</small>
+</div>
+<h3>UX/UI и прототип</h3>
+<p>Проверенный прототип и мини-набор визуальных правил</p>
+<strong>Открыть занятие <span aria-hidden="true">→</span></strong></a></li>
+<li><a href="workshops/semantic-html/index.html"><div class="route-cards__top">
+<span>03</span><small>Фронтенд-разработчик и контент-специалист</small>
+</div>
+<h3>Семантический HTML</h3>
+<p>Открывающийся в браузере index.html с логичной структурой</p>
+<strong>Открыть занятие <span aria-hidden="true">→</span></strong></a></li>
+<li><a href="workshops/css-layout/index.html"><div class="route-cards__top">
+<span>04</span><small>Фронтенд-разработчик и веб-дизайнер</small>
+</div>
+<h3>CSS и сетка</h3>
+<p>Оформленная версия, сопоставимая с прототипом</p>
+<strong>Открыть занятие <span aria-hidden="true">→</span></strong></a></li>
+<li><a href="workshops/responsive-accessible/index.html"><div class="route-cards__top">
+<span>05</span><small>Специалист по качеству интерфейса</small>
+</div>
+<h3>Адаптивность и доступность</h3>
+<p>Исправленная мобильная версия и заполненный чек-лист доступности</p>
+<strong>Открыть занятие <span aria-hidden="true">→</span></strong></a></li>
+<li><a href="workshops/javascript-interaction/index.html"><div class="route-cards__top">
+<span>06</span><small>Фронтенд-разработчик</small>
+</div>
+<h3>JavaScript-сценарий</h3>
+<p>Один работающий и понятный интерактивный элемент</p>
+<strong>Открыть занятие <span aria-hidden="true">→</span></strong></a></li>
+<li><a href="workshops/testing-publishing/index.html"><div class="route-cards__top">
+<span>07</span><small>Тестировщик и специалист сопровождения</small>
+</div>
+<h3>Тестирование</h3>
+<p>Отчёт о тестировании и исправленная сохранённая версия</p>
+<strong>Открыть занятие <span aria-hidden="true">→</span></strong></a></li>
+<li><a href="workshops/defense-reflection/index.html"><div class="route-cards__top">
+<span>08</span><small>Автор решения и участник веб-команды</small>
+</div>
+<h3>Защита и рефлексия</h3>
+<p>Защита, заполненная рубрика и реалистичный следующий шаг</p>
+<strong>Открыть занятие <span aria-hidden="true">→</span></strong></a></li>
+</ol>
+</div></section><section class="section technology-strip" aria-labelledby="tech-title"><div class="shell">
+<div class="technology-strip__intro">
+<p class="eyebrow">Три технологии — три разных задачи</p>
+<h2 id="tech-title">Браузер собирает страницу как конструктор</h2>
+<p>HTML, CSS и JavaScript работают вместе, но не заменяют друг друга. Понимание этой границы помогает быстрее находить ошибки.</p>
+<a class="text-link" href="handbook/index.html#files">Разобраться на примерах <span aria-hidden="true">→</span></a>
+</div>
+<div class="technology-strip__cards">
+<article><span>HTML</span><h3>Что здесь находится?</h3>
+<p>Смысл, содержание и структура.</p></article><article><span>CSS</span><h3>Как это выглядит?</h3>
+<p>Цвета, размеры, компоненты и сетка.</p></article><article><span>JS</span><h3>Как это реагирует?</h3>
+<p>События, состояние и изменение страницы.</p></article>
+</div>
+</div></section><section class="section section-paper" aria-labelledby="support-title"><div class="shell">
+<div class="section-heading">
+<p class="eyebrow">Как устроена поддержка</p>
+<h2 id="support-title">Можно идти в своём темпе и не бояться застрять</h2>
+</div>
+<div class="support-principles">
+<article><span>01</span><h3>Можно начать без опыта</h3>
+<p>У каждого занятия есть обязательный минимум, точные шаги и три уровня помощи.</p></article><article><span>02</span><h3>Один проект растёт постепенно</h3>
+<p>Ты не начинаешь заново: каждый результат становится основой следующего занятия.</p></article><article><span>03</span><h3>Ошибки — часть работы</h3>
+<p>Важно не отсутствие дефектов, а умение найти причину, исправить и перепроверить.</p></article><article><span>04</span><h3>Публикация добровольна</h3>
+<p>Локальный показ и ZIP-архив считаются полноценным результатом программы.</p></article>
+</div>
+</div></section><section class="section home-safety" aria-labelledby="safety-title"><div class="shell home-safety__grid">
+<div>
+<p class="eyebrow eyebrow-light">Безопасность по умолчанию</p>
+<h2 id="safety-title">Учебной странице не нужны личные данные</h2>
+<p>Тема, изображения, рабочие записи и публикация проверяются на каждом этапе. Внешние аккаунты не обязательны, а все основные материалы можно использовать локально.</p>
+<a class="button button-light" href="safety/index.html">Проверить правила</a>
+</div>
+<ul>
+<li>
+<strong>Не размещай</strong><span>телефон, адрес, пароли, токены и точное расписание.</span>
+</li>
+<li>
+<strong>Проверяй</strong><span>источник изображений, ссылки, клавиатуру и мобильный экран.</span>
+</li>
+<li>
+<strong>Выбирай</strong><span>локальный показ, если открытая публикация не согласована.</span>
+</li>
+</ul>
+</div></section><section class="section home-teacher"><div class="shell home-teacher__grid">
+<div>
+<p class="eyebrow">Отдельный маршрут педагога</p>
+<h2>Сайт содержит не только ученические инструкции</h2>
+<p>Паспорт программы, тематический план, технологические карты, дифференциация, диагностика, рубрика, наблюдение, безопасность и резервный сценарий без интернета связаны с содержанием ВКР.</p>
+</div>
+<div class="button-row">
+<a class="button button-primary" href="teachers/index.html">Открыть комплект педагога</a><a class="button button-quiet" href="program/index.html">О программе</a>
+</div>
+</div></section></main><footer class="site-footer"><div class="shell footer-grid">
+<div>
+<a class="brand brand-footer" href="index.html"><span aria-hidden="true">&lt;/&gt;</span><strong>Веб-проект</strong></a><p>Информационно-методический сайт серии профориентационных мастер-классов по веб-технологиям для учащихся 8–9 классов.</p>
+</div>
+<div>
+<h2>Разделы</h2>
+<a href="program/index.html">О программе</a><a href="workshops/index.html">Все занятия</a><a href="examples/index.html">Примеры</a><a href="about-kit/index.html">О комплекте</a>
+</div>
+<div>
+<h2>Важно</h2>
+<p>Материалы помогают осмыслить первый опыт, но не используются для профотбора и не определяют способности учащегося.</p>
+</div>
+</div>
+<div class="shell footer-bottom">
+<span>Комплект 3.0 · 31 июля 2026</span><span>Разработчик: Федосеев Павел Алексеевич</span>
+</div></footer><script src="assets/site.js" defer></script>
 </body>
 </html>

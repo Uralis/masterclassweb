@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. UX/UI: прототип и визуальная система — Веб-проект</title>
+<meta name="description" content="Ты переведёшь требования брифа в понятный интерфейс: сначала сделаешь бумажный каркас, затем выберешь палитру, типографику и правила компонентов. Регистрация во внешнем сервисе не обязательна.">
+<link rel="shortcut icon" href="../../favicon.svg">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body data-root-prefix="../../" data-page="workshops/ux-ui-prototype/index.html">
+<a class="skip-link" href="#main-content">Перейти к содержанию</a><header class="site-header"><div class="shell header-inner">
+<a class="brand" aria-label="Веб-проект — на главную" href="../../index.html"><span aria-hidden="true">&lt;/&gt;</span><span class="brand-copy"><strong>Веб-проект</strong><small>8 практических занятий</small></span></a><nav class="desktop-nav" aria-label="Основная навигация"><a aria-current="page" href="../index.html">Маршрут</a><a href="../../handbook/index.html">Справочник</a><a href="../../students/index.html">Рабочая тетрадь</a><a href="../../teachers/index.html">Педагогу</a><a href="../../downloads/index.html">Скачать</a></nav><details class="mobile-menu"><summary>Меню</summary><nav aria-label="Мобильная навигация"><a aria-current="page" href="../index.html">Маршрут</a><a href="../../handbook/index.html">Справочник</a><a href="../../students/index.html">Рабочая тетрадь</a><a href="../../teachers/index.html">Педагогу</a><a href="../../downloads/index.html">Скачать</a><a href="../../diagnostics/index.html">Диагностика</a><a href="../../safety/index.html">Безопасность</a></nav></details>
+</div></header><main id="main-content"><section class="lesson-hero"><div class="shell">
+<nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="../../index.html">Главная</a><span aria-hidden="true">/</span><a href="../index.html">Маршрут</a><span aria-hidden="true">/</span><span>Занятие 2</span></nav><div class="lesson-hero__grid">
+<div class="lesson-hero__copy">
+<p class="eyebrow">Занятие 2 из 8 · 90 минут</p>
+<h1>UX/UI: прототип и визуальная система</h1>
+<p class="lesson-question">Как показать устройство страницы до того, как начнётся программирование?</p>
+<p class="lesson-lead">Ты переведёшь требования брифа в понятный интерфейс: сначала сделаешь бумажный каркас, затем выберешь палитру, типографику и правила компонентов. Регистрация во внешнем сервисе не обязательна.</p>
+<div class="lesson-hero__actions">
+<a class="button button-primary" href="#practice">Перейти к практике</a><a class="button button-quiet" href="#notebook">Открыть рабочую тетрадь</a><a class="button button-secondary" href="../../downloads/v3/presentations/MK02_UX_UI_prototype.pptx" download="">Скачать презентацию</a>
+</div>
+</div>
+<aside class="lesson-result" aria-labelledby="lesson-result-title"><p>Контрольная точка занятия</p>
+<h2 id="lesson-result-title">Проверенный прототип и мини-набор визуальных правил</h2>
+<ul>
+<li>на первом экране понятно назначение страницы</li>
+<li>главное действие заметно</li>
+<li>разделы расположены в логичном порядке</li>
+</ul>
+<span>Сегодня ты пробуешь функцию: <strong>UX/UI-дизайнер</strong></span></aside>
+</div>
+</div></section><nav class="lesson-jump" aria-label="Разделы занятия"><div class="shell">
+<a href="#start">Старт</a><a href="#theory">Разобраться</a><a href="#practice">Сделать</a><a href="#check">Проверить</a><a href="#notebook">Записать</a><a href="#finish">Завершить</a>
+</div></nav><section class="section lesson-section"><div class="shell lesson-layout">
+<article class="lesson-main"><section id="start" class="lesson-block" aria-labelledby="start-title"><p class="section-index">01 · перед работой</p>
+<h2 id="start-title">Что нужно понять и подготовить</h2>
+<div class="lesson-goal">
+<span>Цель понятным языком</span><p>К концу занятия ты создашь проверяемый прототип, путь пользователя и небольшой набор визуальных правил.</p>
+</div>
+<div class="lesson-two-columns">
+<div>
+<h3>Понадобится</h3>
+<ul class="plain-checks">
+<li>согласованный бриф</li>
+<li>лист А4, карандаш и ластик</li>
+<li>линейка или необязательный редактор макетов без регистрации</li>
+</ul>
+</div>
+<div>
+<h3>До начала занятия</h3>
+<ul class="plain-checks">
+<li>Открой согласованный бриф.</li>
+<li>Подготовь лист А4, карандаш и карточки элементов.</li>
+<li>Если используется цифровой редактор, заранее проверь локальный или гостевой режим.</li>
+</ul>
+</div>
+</div>
+<details class="lesson-plan"><summary><span>План на 90 минут</span>Посмотреть этапы и контроль времени</summary><ol class="timeline">
+<li>
+<div class="time">10<span>мин</span>
+</div>
+<div>
+<h3>Проблематизация</h3>
+<p>Сравниваешь два интерфейса и называешь признаки понятного варианта.</p>
+<strong>Результат: Критерии удобства</strong>
+</div>
+</li>
+<li>
+<div class="time">15<span>мин</span>
+</div>
+<div>
+<h3>Мини-демонстрация</h3>
+<p>Разбираешь сценарий, иерархию и назначение прототипа.</p>
+<strong>Результат: Понимание модели</strong>
+</div>
+</li>
+<li>
+<div class="time">20<span>мин</span>
+</div>
+<div>
+<h3>Бумажный прототип</h3>
+<p>Размещаешь заголовок, навигацию, основной призыв и смысловые блоки.</p>
+<strong>Результат: Каркас страницы</strong>
+</div>
+</li>
+<li>
+<div class="time">10<span>мин</span>
+</div>
+<div>
+<h3>Парная проверка</h3>
+<p>Даёшь партнёру 10 секунд и просишь назвать назначение страницы и главное действие.</p>
+<strong>Результат: Комментарий партнёра</strong>
+</div>
+</li>
+<li>
+<div class="time">30<span>мин</span>
+</div>
+<div>
+<h3>Цифровой прототип</h3>
+<p>Создаёшь макет или аккуратно фиксируешь размеры, цвета и стили на бумаге.</p>
+<strong>Результат: Прототип и палитра</strong>
+</div>
+</li>
+<li>
+<div class="time">5<span>мин</span>
+</div>
+<div>
+<h3>Рефлексия</h3>
+<p>Называешь, что было интереснее: структура, тексты или визуальные решения.</p>
+<strong>Результат: Запись</strong>
+</div>
+</li>
+</ol></details></section><section id="theory" class="lesson-block" aria-labelledby="theory-title"><p class="section-index">02 · коротко о главном</p>
+<h2 id="theory-title">Разберись перед практикой</h2>
+<p class="section-lead">Не заучивай определения. Открой пояснение, найди связь со своим проектом и только затем переходи к действиям.</p>
+<dl class="term-grid">
+<div>
+<dt>UX</dt>
+<dd>опыт пользователя: насколько понятен путь к нужному результату</dd>
+</div>
+<div>
+<dt>UI</dt>
+<dd>видимые элементы интерфейса и правила их оформления</dd>
+</div>
+<div>
+<dt>Прототип</dt>
+<dd>предварительная модель структуры, элементов и переходов</dd>
+</div>
+<div>
+<dt>Визуальная иерархия</dt>
+<dd>порядок, в котором элементы привлекают внимание</dd>
+</div>
+<div>
+<dt>Контраст</dt>
+<dd>различие цветов, размеров или форм, помогающее отделить важное</dd>
+</div>
+</dl>
+<div class="explainer-stack">
+<details open=""><summary>UX и UI — не одно и то же</summary><p>UX отвечает на вопрос «удобно ли выполнить задачу», а UI — «понятно ли оформлены элементы». Красивый экран может оставаться неудобным, если главное действие трудно найти.</p>
+<div>
+<strong>Запомни:</strong> Сначала путь и содержание, затем цвета и декоративные решения.</div></details><details><summary>Прототип экономит время</summary><p>На бумаге блок можно передвинуть за несколько секунд. В готовом коде то же изменение затрагивает разметку и стили. Поэтому крупные решения проверяют до программирования.</p>
+<div>
+<strong>Запомни:</strong> В прототипе важнее смысловые подписи и порядок блоков, чем аккуратные картинки.</div></details><details><summary>Визуальная система ограничивает случайность</summary><p>Два основных цвета, один акцент, один шрифтовой стек и повторяемые правила кнопок уже создают целостность. Большое количество эффектов не делает интерфейс профессиональнее.</p>
+<div>
+<strong>Запомни:</strong> Одинаковые элементы должны выглядеть и вести себя одинаково.</div></details>
+</div></section><section id="practice" class="lesson-block" aria-labelledby="practice-title"><p class="section-index">03 · основная практика</p>
+<h2 id="practice-title">Сделай по шагам</h2>
+<p class="section-lead">После каждого шага остановись и проверь результат. Если проверка не проходит, не переходи дальше — открой карточки помощи ниже.</p>
+<ol class="practice-steps">
+<li>
+<div class="practice-steps__number">01</div>
+<div class="practice-steps__body">
+<h3>Построй путь пользователя</h3>
+<ol>
+<li>Запиши главное действие из брифа.</li>
+<li>Определи, что пользователь должен увидеть до него и что — после.</li>
+<li>Разложи разделы в порядке движения от вопроса к результату.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> Путь можно прочитать как короткий сценарий без переходов «назад и вперёд».</p>
+</div>
+</div>
+</li>
+<li>
+<div class="practice-steps__number">02</div>
+<div class="practice-steps__body">
+<h3>Нарисуй первый экран</h3>
+<ol>
+<li>Размести название или логотип, короткое главное сообщение и действие.</li>
+<li>Оставь только информацию, необходимую до первого прокручивания.</li>
+<li>Отметь, какой элемент должен привлечь внимание первым.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> За 10 секунд партнёр понимает тему страницы и показывает главное действие.</p>
+</div>
+</div>
+</li>
+<li>
+<div class="practice-steps__number">03</div>
+<div class="practice-steps__body">
+<h3>Добавь смысловые разделы</h3>
+<ol>
+<li>Нарисуй 2–3 содержательных блока из брифа.</li>
+<li>Подпиши реальные заголовки вместо прямоугольников «текст».</li>
+<li>Покажи навигацию и нейтральный подвал без личных контактов.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> Все обязательные разделы из брифа присутствуют, а лишних блоков нет.</p>
+</div>
+</div>
+</li>
+<li>
+<div class="practice-steps__number">04</div>
+<div class="practice-steps__body">
+<h3>Собери визуальную систему</h3>
+<ol>
+<li>Выбери основной цвет, акцент, фон и цвет текста.</li>
+<li>Назначь один системный шрифт и три уровня текста: h1, h2, обычный.</li>
+<li>Опиши вид обычной кнопки, карточки и состояния фокуса.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> Текст читается, а акцент не используется одновременно для всех элементов.</p>
+</div>
+</div>
+</li>
+<li>
+<div class="practice-steps__number">05</div>
+<div class="practice-steps__body">
+<h3>Проведи проверку и внеси одно изменение</h3>
+<ol>
+<li>Дай партнёру 10 секунд на первый экран.</li>
+<li>Попроси найти нужный раздел и главное действие.</li>
+<li>Запиши наблюдение и измени прототип на его основе.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> Изменение связано с наблюдаемым затруднением, а не только со вкусом партнёра.</p>
+</div>
+</div>
+</li>
+</ol>
+<div class="result-levels">
+<div>
+<span>Сначала — обязательный минимум</span><h3>Базовый результат</h3>
+<ul class="plain-checks">
+<li>Первый экран объясняет назначение страницы.</li>
+<li>Главное действие заметно.</li>
+<li>Порядок разделов соответствует сценарию.</li>
+<li>Выбраны 2–3 основных цвета и один читаемый шрифт.</li>
+</ul>
+</div>
+<div>
+<span>Только если минимум уже готов</span><h3>Задание со звёздочкой</h3>
+<p>Подготовь второй вариант первого экрана и обоснуй, какой лучше решает задачу.</p>
+</div>
+</div></section><section class="lesson-block" aria-labelledby="mistakes-title"><p class="section-index">04 · если что-то пошло не так</p>
+<h2 id="mistakes-title">Типичные ошибки и точные исправления</h2>
+<div class="mistake-list">
+<article><h3>Вместо прототипа сразу рисуется подробный дизайн</h3>
+<dl>
+<div>
+<dt>Почему так происходит</dt>
+<dd>внимание уходит к украшениям, пока структура не проверена</dd>
+</div>
+<div>
+<dt>Что сделать</dt>
+<dd>вернуться к простым блокам и смысловым подписям</dd>
+</div>
+</dl></article><article><h3>Все элементы одинаково яркие</h3>
+<dl>
+<div>
+<dt>Почему так происходит</dt>
+<dd>визуальная иерархия исчезает</dd>
+</div>
+<div>
+<dt>Что сделать</dt>
+<dd>оставить один основной акцент и спокойные второстепенные элементы</dd>
+</div>
+</dl></article><article><h3>Кнопка не сообщает действие</h3>
+<dl>
+<div>
+<dt>Почему так происходит</dt>
+<dd>слова «сюда» и «далее» непонятны вне контекста</dd>
+</div>
+<div>
+<dt>Что сделать</dt>
+<dd>написать конкретно: «Посмотреть расписание», «Открыть памятку»</dd>
+</div>
+</dl></article><article><h3>Отзыв партнёра превращается в оценку вкуса</h3>
+<dl>
+<div>
+<dt>Почему так происходит</dt>
+<dd>нет сценария и критериев проверки</dd>
+</div>
+<div>
+<dt>Что сделать</dt>
+<dd>спрашивать, что он понял, нашёл и смог выполнить</dd>
+</div>
+</dl></article>
+</div></section><section class="lesson-block" aria-labelledby="help-title"><p class="section-index">05 · помощь без готового ответа</p>
+<h2 id="help-title">Открывай подсказки по одной</h2>
+<p class="section-lead">Начни с вопроса. Алгоритм открывай, если не помогло. Готовая опора нужна только после собственной попытки.</p>
+<div class="help-stack help-stack--large">
+<details><summary><span>Уровень 1</span>Вопрос</summary><p>Куда пользователь посмотрит сначала? Что он должен заметить вторым?</p></details><details><summary><span>Уровень 2</span>Алгоритм</summary><p>Задача → главное сообщение → действие → подтверждающая информация → контакта не требуется.</p></details><details><summary><span>Уровень 3</span>Каркас</summary><p>Шапка → главный экран → 3 смысловых блока → дополнительная информация → нейтральный подвал.</p></details>
+</div></section><section id="check" class="lesson-block" aria-labelledby="check-title"><p class="section-index">06 · контроль качества</p>
+<h2 id="check-title">Самопроверка перед сохранением</h2>
+<p class="section-lead">Отметка означает не «я читал этот пункт», а «я выполнил проверку и могу показать результат».</p>
+<div class="interactive-checklist">
+<div class="interactive-checklist__summary" aria-live="polite">
+<div>
+<strong>Загрузка…</strong><span>критериев подтверждено</span>
+</div>
+<div class="mini-progress" role="progressbar" aria-label="Выполнение самопроверки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div>
+</div>
+<ul>
+<li>
+<input id="check-ux-ui-prototype-0" type="checkbox"><label for="check-ux-ui-prototype-0">Страница понятна без объяснения автора.</label>
+</li>
+<li>
+<input id="check-ux-ui-prototype-1" type="checkbox"><label for="check-ux-ui-prototype-1">Есть один основной визуальный акцент.</label>
+</li>
+<li>
+<input id="check-ux-ui-prototype-2" type="checkbox"><label for="check-ux-ui-prototype-2">Текст можно прочитать без увеличения.</label>
+</li>
+<li>
+<input id="check-ux-ui-prototype-3" type="checkbox"><label for="check-ux-ui-prototype-3">Цвет не является единственным способом передать смысл.</label>
+</li>
+<li>
+<input id="check-ux-ui-prototype-4" type="checkbox"><label for="check-ux-ui-prototype-4">Решения связаны с брифом.</label>
+</li>
+</ul>
+<p class="local-note">Отметки хранятся только в этом браузере и не передаются на сайт.</p>
+</div></section><section class="lesson-block" aria-labelledby="files-title"><p class="section-index">07 · порядок в проекте</p>
+<h2 id="files-title">Что должно остаться после занятия</h2>
+<div class="file-manifest">
+<div>
+<code>prototype.pdf, prototype.png или бумажный лист</code><p>проверенная структура страницы</p>
+</div>
+<div>
+<code>visual-system.txt</code><p>цвета, шрифт, размеры и правила компонентов</p>
+</div>
+<div>
+<code>checkpoints/checkpoint-02-prototype/</code><p>контрольная копия прототипа и решений</p>
+</div>
+</div></section><section id="notebook" class="lesson-block" aria-labelledby="notebook-title"><p class="section-index">08 · зафиксировать решения</p>
+<h2 id="notebook-title">Заполни рабочую тетрадь</h2>
+<p class="section-lead">Записи пригодятся при следующем занятии и на защите. Они сохраняются только в браузере — скачай файл в папку проекта.</p>
+<div class="lesson-notebook">
+<div class="lesson-notebook__head">
+<div>
+<span>Рабочая тетрадь</span><strong>Загрузка записей…</strong>
+</div>
+<p>Ответы сохраняются автоматически только на этом устройстве.</p>
+</div>
+<div class="lesson-notebook__fields">
+<label><strong>Путь пользователя</strong><span>Что он видит сначала, что делает и какой получает результат?</span><textarea rows="4"></textarea></label><label><strong>Первый экран</strong><span>Какое главное сообщение и действие будут видны сразу?</span><textarea rows="4"></textarea></label><label><strong>Проверка</strong><span>Что партнёр понял за 10 секунд и где остановился?</span><textarea rows="4"></textarea></label><label><strong>Изменение</strong><span>Что изменено после проверки и почему?</span><textarea rows="4"></textarea></label>
+</div>
+<div class="lesson-notebook__actions"><button class="button button-primary" type="button">Скачать мои записи</button></div>
+</div></section><section class="lesson-block" aria-labelledby="career-title"><p class="section-index">09 · профессиональная рефлексия</p>
+<h2 id="career-title">Что именно ты сегодня попробовал</h2>
+<div class="career-reflection">
+<div>
+<span>Действия из реальной проектной работы</span><p>анализ пользовательского сценария, прототипирование, построение иерархии и проверка решения</p>
+</div>
+<blockquote>Тебе было интереснее организовывать путь пользователя, работать с текстом или принимать визуальные решения?</blockquote>
+</div>
+<ol class="question-list">
+<li>Что изменилось после проверки партнёром?</li>
+<li>Какое решение ты можешь обосновать задачей пользователя?</li>
+<li>Что оказалось ближе: продумывать структуру или внешний вид?</li>
+</ol>
+<p class="boundary-note">Ответы описывают твой опыт на этом занятии. Они не определяют способности, профессиональную пригодность или окончательный выбор профессии.</p></section><section id="finish" class="lesson-finish" aria-labelledby="finish-title"><div>
+<p class="eyebrow">Контрольная версия</p>
+<h2 id="finish-title">Сохрани результат и только затем продолжай</h2>
+<p>Создай копию папки с названием <code>checkpoint-02-prototype</code>. Не изменяй её после сохранения: это снимок результата занятия.</p>
+</div>
+<button class="button completion-button " type="button">Отметить занятие пройденным</button></section><nav class="workshop-nav" aria-label="Переход между занятиями"><a href="../project-brief/index.html"><small>Предыдущее занятие</small><span>1. Бриф и веб-команда</span></a><a href="../semantic-html/index.html"><small>Следующее занятие</small><span>3. Семантический HTML</span></a></nav></article><aside class="lesson-side" aria-label="Навигация и помощь"><div class="lesson-side__nav">
+<p>На этой странице</p>
+<a href="#start">Подготовка</a><a href="#theory">Короткая теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#notebook">Рабочая тетрадь</a><a href="#finish">Контрольная версия</a>
+</div>
+<div class="lesson-side__card">
+<p class="eyebrow">Офлайн-вариант</p>
+<p>Бумажный прототип, палитра цветными карандашами и лист визуальной системы являются равноценным результатом.</p>
+</div>
+<div class="lesson-side__card lesson-resource-links">
+<p class="eyebrow">Материалы занятия</p>
+<a href="../../downloads/v3/presentations/MK02_UX_UI_prototype.pptx" download="">Презентация · PPTX</a><a href="../../downloads/v3/Tekhnologicheskie_karty_8_master_klassov.docx" download="">Технологические карты · DOCX</a><a href="../../downloads/v3/Tekhnologicheskie_karty_8_master_klassov.pdf" download="">Версия для печати · PDF</a>
+</div>
+<div class="lesson-side__card">
+<p class="eyebrow">Как попросить помощь</p>
+<ol>
+<li>Назови ожидаемый результат.</li>
+<li>Покажи последний рабочий шаг.</li>
+<li>Опиши, что получилось фактически.</li>
+</ol>
+</div>
+<a class="button button-quiet" href="../../handbook/index.html">Открыть справочник</a></aside>
+</div></section></main><footer class="site-footer"><div class="shell footer-grid">
+<div>
+<a class="brand brand-footer" href="../../index.html"><span aria-hidden="true">&lt;/&gt;</span><strong>Веб-проект</strong></a><p>Информационно-методический сайт серии профориентационных мастер-классов по веб-технологиям для учащихся 8–9 классов.</p>
+</div>
+<div>
+<h2>Разделы</h2>
+<a href="../../program/index.html">О программе</a><a href="../index.html">Все занятия</a><a href="../../examples/index.html">Примеры</a><a href="../../about-kit/index.html">О комплекте</a>
+</div>
+<div>
+<h2>Важно</h2>
+<p>Материалы помогают осмыслить первый опыт, но не используются для профотбора и не определяют способности учащегося.</p>
+</div>
+</div>
+<div class="shell footer-bottom">
+<span>Комплект 3.0 · 31 июля 2026</span><span>Разработчик: Федосеев Павел Алексеевич</span>
+</div></footer><script src="../../assets/site.js" defer></script>
+</body>
+</html>

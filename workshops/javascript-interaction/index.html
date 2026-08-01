@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. JavaScript: интерактивный сценарий — Веб-проект</title>
+<meta name="description" content="Ты выберешь одно полезное действие — например, показать подробности — и реализуешь его через событие, функцию и изменение состояния элемента.">
+<link rel="shortcut icon" href="../../favicon.svg">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body data-root-prefix="../../" data-page="workshops/javascript-interaction/index.html">
+<a class="skip-link" href="#main-content">Перейти к содержанию</a><header class="site-header"><div class="shell header-inner">
+<a class="brand" aria-label="Веб-проект — на главную" href="../../index.html"><span aria-hidden="true">&lt;/&gt;</span><span class="brand-copy"><strong>Веб-проект</strong><small>8 практических занятий</small></span></a><nav class="desktop-nav" aria-label="Основная навигация"><a aria-current="page" href="../index.html">Маршрут</a><a href="../../handbook/index.html">Справочник</a><a href="../../students/index.html">Рабочая тетрадь</a><a href="../../teachers/index.html">Педагогу</a><a href="../../downloads/index.html">Скачать</a></nav><details class="mobile-menu"><summary>Меню</summary><nav aria-label="Мобильная навигация"><a aria-current="page" href="../index.html">Маршрут</a><a href="../../handbook/index.html">Справочник</a><a href="../../students/index.html">Рабочая тетрадь</a><a href="../../teachers/index.html">Педагогу</a><a href="../../downloads/index.html">Скачать</a><a href="../../diagnostics/index.html">Диагностика</a><a href="../../safety/index.html">Безопасность</a></nav></details>
+</div></header><main id="main-content"><section class="lesson-hero"><div class="shell">
+<nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="../../index.html">Главная</a><span aria-hidden="true">/</span><a href="../index.html">Маршрут</a><span aria-hidden="true">/</span><span>Занятие 6</span></nav><div class="lesson-hero__grid">
+<div class="lesson-hero__copy">
+<p class="eyebrow">Занятие 6 из 8 · 90 минут</p>
+<h1>JavaScript: интерактивный сценарий</h1>
+<p class="lesson-question">Как заставить интерфейс осмысленно реагировать на действие пользователя?</p>
+<p class="lesson-lead">Ты выберешь одно полезное действие — например, показать подробности — и реализуешь его через событие, функцию и изменение состояния элемента.</p>
+<div class="lesson-hero__actions">
+<a class="button button-primary" href="#practice">Перейти к практике</a><a class="button button-quiet" href="#notebook">Открыть рабочую тетрадь</a><a class="button button-secondary" href="../../downloads/v3/presentations/MK06_JavaScript_interaction.pptx" download="">Скачать презентацию</a>
+</div>
+</div>
+<aside class="lesson-result" aria-labelledby="lesson-result-title"><p>Контрольная точка занятия</p>
+<h2 id="lesson-result-title">Один работающий и понятный интерактивный элемент</h2>
+<ul>
+<li>script.js подключён с defer</li>
+<li>элемент найден по точному селектору</li>
+<li>обработчик реагирует на действие пользователя</li>
+</ul>
+<span>Сегодня ты пробуешь функцию: <strong>Фронтенд-разработчик</strong></span></aside>
+</div>
+</div></section><nav class="lesson-jump" aria-label="Разделы занятия"><div class="shell">
+<a href="#start">Старт</a><a href="#theory">Разобраться</a><a href="#practice">Сделать</a><a href="#check">Проверить</a><a href="#notebook">Записать</a><a href="#finish">Завершить</a>
+</div></nav><section class="section lesson-section"><div class="shell lesson-layout">
+<article class="lesson-main"><section id="start" class="lesson-block" aria-labelledby="start-title"><p class="section-index">01 · перед работой</p>
+<h2 id="start-title">Что нужно понять и подготовить</h2>
+<div class="lesson-goal">
+<span>Цель понятным языком</span><p>К концу занятия один интерактивный сценарий будет описан словами, реализован на JavaScript и проверен при повторных действиях.</p>
+</div>
+<div class="lesson-two-columns">
+<div>
+<h3>Понадобится</h3>
+<ul class="plain-checks">
+<li>контрольная версия проекта</li>
+<li>редактор кода и консоль браузера</li>
+<li>шаблон сценария «элемент → событие → изменение»</li>
+</ul>
+</div>
+<div>
+<h3>До начала занятия</h3>
+<ul class="plain-checks">
+<li>Определи, какую задачу пользователя решает интерактивность.</li>
+<li>Проверь подключение script.js с атрибутом defer.</li>
+<li>Открой инструменты разработчика и вкладку Console.</li>
+</ul>
+</div>
+</div>
+<details class="lesson-plan"><summary><span>План на 90 минут</span>Посмотреть этапы и контроль времени</summary><ol class="timeline">
+<li>
+<div class="time">8<span>мин</span>
+</div>
+<div>
+<h3>Мотивация</h3>
+<p>Сравниваешь три сценария и выбираешь полезный для своего проекта.</p>
+<strong>Результат: Решение</strong>
+</div>
+</li>
+<li>
+<div class="time">17<span>мин</span>
+</div>
+<div>
+<h3>Мини-теория</h3>
+<p>Разбираешь DOM, событие, функцию и изменение атрибута.</p>
+<strong>Результат: Понимание алгоритма</strong>
+</div>
+</li>
+<li>
+<div class="time">15<span>мин</span>
+</div>
+<div>
+<h3>Подключение и console.log</h3>
+<p>Проверяешь, что событие действительно срабатывает.</p>
+<strong>Результат: Контрольная точка</strong>
+</div>
+</li>
+<li>
+<div class="time">35<span>мин</span>
+</div>
+<div>
+<h3>Реализация сценария</h3>
+<p>Добавляешь интерактивность по шаблону и связываешь её с доступными атрибутами.</p>
+<strong>Результат: Рабочий элемент</strong>
+</div>
+</li>
+<li>
+<div class="time">10<span>мин</span>
+</div>
+<div>
+<h3>Отладка</h3>
+<p>С партнёром находишь одну ошибку по сообщению консоли и поведению страницы.</p>
+<strong>Результат: Исправление</strong>
+</div>
+</li>
+<li>
+<div class="time">5<span>мин</span>
+</div>
+<div>
+<h3>Рефлексия</h3>
+<p>Фиксируешь отношение к коду и поиску ошибок.</p>
+<strong>Результат: Запись</strong>
+</div>
+</li>
+</ol></details></section><section id="theory" class="lesson-block" aria-labelledby="theory-title"><p class="section-index">02 · коротко о главном</p>
+<h2 id="theory-title">Разберись перед практикой</h2>
+<p class="section-lead">Не заучивай определения. Открой пояснение, найди связь со своим проектом и только затем переходи к действиям.</p>
+<dl class="term-grid">
+<div>
+<dt>DOM</dt>
+<dd>представление HTML-документа как объектов, к которым может обратиться JavaScript</dd>
+</div>
+<div>
+<dt>Событие</dt>
+<dd>произошедшее действие: click, input, submit или нажатие клавиши</dd>
+</div>
+<div>
+<dt>Обработчик</dt>
+<dd>функция, запускаемая при выбранном событии</dd>
+</div>
+<div>
+<dt>Условие</dt>
+<dd>проверка, от которой зависит дальнейшее действие программы</dd>
+</div>
+<div>
+<dt>Состояние</dt>
+<dd>текущее положение интерфейса, например «подробности открыты»</dd>
+</div>
+</dl>
+<div class="explainer-stack">
+<details open=""><summary>Сценарий сначала пишут словами</summary><p>До кода должно быть понятно, кто действует, что происходит и как меняется интерфейс. Это позволяет проверить полезность идеи и уменьшает количество случайных строк.</p>
+<div>
+<strong>Запомни:</strong> Пользователь → действие → реакция → видимый результат.</div></details><details><summary>Консоль — инструмент наблюдения</summary><p>console.log помогает проверить, загрузился ли файл, найден ли элемент и сработало ли событие. Это промежуточная проверка, а не готовая функция сайта.</p>
+<div>
+<strong>Запомни:</strong> Ищи причину по цепочке, а не меняй сразу несколько строк.</div></details><details><summary>Интерактивность должна сохранять смысл</summary><p>Если блок скрывается и открывается, меняются не только стили, но и текст кнопки либо aria-expanded. Пользователь должен понимать текущее состояние.</p>
+<div>
+<strong>Запомни:</strong> Эффект без пользовательской задачи не считается преимуществом.</div></details>
+</div></section><section id="practice" class="lesson-block" aria-labelledby="practice-title"><p class="section-index">03 · основная практика</p>
+<h2 id="practice-title">Сделай по шагам</h2>
+<p class="section-lead">После каждого шага остановись и проверь результат. Если проверка не проходит, не переходи дальше — открой карточки помощи ниже.</p>
+<ol class="practice-steps">
+<li>
+<div class="practice-steps__number">01</div>
+<div class="practice-steps__body">
+<h3>Опиши полезный сценарий</h3>
+<ol>
+<li>Выбери одно действие: раскрыть пояснение, отфильтровать карточки или проверить локальное поле.</li>
+<li>Запиши начальное состояние, действие и ожидаемую реакцию.</li>
+<li>Убедись, что сценарий помогает задаче из брифа.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> Сценарий понятен без кода и не требует хранения или отправки личных данных.</p>
+</div>
+</div>
+</li>
+<li>
+<div class="practice-steps__number">02</div>
+<div class="practice-steps__body">
+<h3>Проверь подключение скрипта</h3>
+<ol>
+<li>Подключи script.js с атрибутом defer.</li>
+<li>Добавь временный console.log("Скрипт подключён").</li>
+<li>Открой консоль и убедись, что сообщение появилось один раз.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> В консоли нет ошибки загрузки файла.</p>
+</div>
+</div>
+</li>
+<li>
+<div class="practice-steps__number">03</div>
+<div class="practice-steps__body">
+<h3>Найди элементы</h3>
+<ol>
+<li>Добавь понятные id нужной кнопке и изменяемому блоку.</li>
+<li>Используй document.querySelector с теми же селекторами.</li>
+<li>Выведи найденные значения в консоль.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> Вместо null консоль показывает оба HTML-элемента.</p>
+</div>
+</div>
+</li>
+<li>
+<div class="practice-steps__number">04</div>
+<div class="practice-steps__body">
+<h3>Добавь обработчик и состояние</h3>
+<ol>
+<li>Подпишись на событие click.</li>
+<li>Проверь текущее состояние и измени hidden, текст кнопки и aria-expanded.</li>
+<li>Удали промежуточные диагностические сообщения, которые больше не нужны.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> Первое и повторное нажатия дают предсказуемый противоположный результат.</p>
+</div>
+</div>
+</li>
+<li>
+<div class="practice-steps__number">05</div>
+<div class="practice-steps__body">
+<h3>Проведи отладку партнёром</h3>
+<ol>
+<li>Дай партнёру сценарий без объяснения кода.</li>
+<li>Попроси выполнить его мышью и клавиатурой несколько раз.</li>
+<li>Запиши и исправь одно расхождение между ожидаемым и фактическим результатом.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> После исправления сценарий устойчиво возвращается в исходное состояние.</p>
+</div>
+</div>
+</li>
+</ol>
+<div class="result-levels">
+<div>
+<span>Сначала — обязательный минимум</span><h3>Базовый результат</h3>
+<ul class="plain-checks">
+<li>Сценарий имеет понятное назначение.</li>
+<li>Событие срабатывает мышью и клавиатурой.</li>
+<li>Состояние aria-expanded соответствует видимости блока.</li>
+<li>В консоли нет необработанных ошибок.</li>
+</ul>
+</div>
+<div>
+<span>Только если минимум уже готов</span><h3>Задание со звёздочкой</h3>
+<p>Добавь второй независимый блок, не копируя код целиком: используй общую функцию.</p>
+</div>
+</div></section><section class="lesson-block" aria-labelledby="code-title"><p class="section-index">04 · техническая опора</p>
+<h2 id="code-title">Минимальный пример</h2>
+<p class="section-lead">Сначала разберись, что делает каждая строка. Затем измени названия и содержание под свой бриф — копия без изменений не является результатом занятия.</p>
+<div class="code-sample">
+<div>
+<span>Фрагмент для старта</span><button class="copy-code" type="button" aria-live="polite">Копировать</button>
+</div>
+<pre class="code-block"><code>const button = document.querySelector("#detailsButton");
+const details = document.querySelector("#details");
+
+button.addEventListener("click", () =&gt; {
+  const willOpen = details.hidden;
+  details.hidden = !willOpen;
+  button.setAttribute("aria-expanded", String(willOpen));
+});</code></pre>
+</div></section><section class="lesson-block" aria-labelledby="mistakes-title"><p class="section-index">05 · если что-то пошло не так</p>
+<h2 id="mistakes-title">Типичные ошибки и точные исправления</h2>
+<div class="mistake-list">
+<article><h3>В консоли «Cannot read properties of null»</h3>
+<dl>
+<div>
+<dt>Почему так происходит</dt>
+<dd>селектор не нашёл элемент или скрипт выполнился слишком рано</dd>
+</div>
+<div>
+<dt>Что сделать</dt>
+<dd>сверить id и подключить файл с defer</dd>
+</div>
+</dl></article><article><h3>Нажатие ничего не меняет</h3>
+<dl>
+<div>
+<dt>Почему так происходит</dt>
+<dd>обработчик добавлен не тому элементу или событие не срабатывает</dd>
+</div>
+<div>
+<dt>Что сделать</dt>
+<dd>временно поставить console.log внутри обработчика и проверить цепочку</dd>
+</div>
+</dl></article><article><h3>После второго нажатия состояние ломается</h3>
+<dl>
+<div>
+<dt>Почему так происходит</dt>
+<dd>код учитывает только переход в одну сторону</dd>
+</div>
+<div>
+<dt>Что сделать</dt>
+<dd>явно описать оба состояния и протестировать несколько циклов</dd>
+</div>
+</dl></article><article><h3>Кнопка меняет вид, но не сообщает состояние</h3>
+<dl>
+<div>
+<dt>Почему так происходит</dt>
+<dd>текст и aria-expanded не синхронизированы</dd>
+</div>
+<div>
+<dt>Что сделать</dt>
+<dd>обновлять визуальный и смысловой результат одним обработчиком</dd>
+</div>
+</dl></article>
+</div></section><section class="lesson-block" aria-labelledby="help-title"><p class="section-index">06 · помощь без готового ответа</p>
+<h2 id="help-title">Открывай подсказки по одной</h2>
+<p class="section-lead">Начни с вопроса. Алгоритм открывай, если не помогло. Готовая опора нужна только после собственной попытки.</p>
+<div class="help-stack help-stack--large">
+<details><summary><span>Уровень 1</span>Локализация</summary><p>Появляется ли контрольное сообщение в console.log после нажатия?</p></details><details><summary><span>Уровень 2</span>Алгоритм</summary><p>Найти кнопку → найти блок → дождаться события → изменить hidden → обновить aria-expanded.</p></details><details><summary><span>Уровень 3</span>Шаблон</summary><p>const button = document.querySelector('#detailsButton'); button.addEventListener('click', () =&gt; { ... });</p></details>
+</div></section><section id="check" class="lesson-block" aria-labelledby="check-title"><p class="section-index">07 · контроль качества</p>
+<h2 id="check-title">Самопроверка перед сохранением</h2>
+<p class="section-lead">Отметка означает не «я читал этот пункт», а «я выполнил проверку и могу показать результат».</p>
+<div class="interactive-checklist">
+<div class="interactive-checklist__summary" aria-live="polite">
+<div>
+<strong>Загрузка…</strong><span>критериев подтверждено</span>
+</div>
+<div class="mini-progress" role="progressbar" aria-label="Выполнение самопроверки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div>
+</div>
+<ul>
+<li>
+<input id="check-javascript-interaction-0" type="checkbox"><label for="check-javascript-interaction-0">Идентификаторы в HTML и JS совпадают.</label>
+</li>
+<li>
+<input id="check-javascript-interaction-1" type="checkbox"><label for="check-javascript-interaction-1">Скрипт загружается после разметки.</label>
+</li>
+<li>
+<input id="check-javascript-interaction-2" type="checkbox"><label for="check-javascript-interaction-2">Текст кнопки или состояние понятно пользователю.</label>
+</li>
+<li>
+<input id="check-javascript-interaction-3" type="checkbox"><label for="check-javascript-interaction-3">Элемент работает после перезагрузки.</label>
+</li>
+<li>
+<input id="check-javascript-interaction-4" type="checkbox"><label for="check-javascript-interaction-4">Ошибка описывается конкретно, а не «ничего не работает».</label>
+</li>
+</ul>
+<p class="local-note">Отметки хранятся только в этом браузере и не передаются на сайт.</p>
+</div></section><section class="lesson-block" aria-labelledby="files-title"><p class="section-index">08 · порядок в проекте</p>
+<h2 id="files-title">Что должно остаться после занятия</h2>
+<div class="file-manifest">
+<div>
+<code>script.js</code><p>один полезный интерактивный сценарий</p>
+</div>
+<div>
+<code>scenario.txt</code><p>начальное состояние, событие и ожидаемый результат</p>
+</div>
+<div>
+<code>checkpoints/checkpoint-06-js/</code><p>версия с проверенной интерактивностью</p>
+</div>
+</div></section><section id="notebook" class="lesson-block" aria-labelledby="notebook-title"><p class="section-index">09 · зафиксировать решения</p>
+<h2 id="notebook-title">Заполни рабочую тетрадь</h2>
+<p class="section-lead">Записи пригодятся при следующем занятии и на защите. Они сохраняются только в браузере — скачай файл в папку проекта.</p>
+<div class="lesson-notebook">
+<div class="lesson-notebook__head">
+<div>
+<span>Рабочая тетрадь</span><strong>Загрузка записей…</strong>
+</div>
+<p>Ответы сохраняются автоматически только на этом устройстве.</p>
+</div>
+<div class="lesson-notebook__fields">
+<label><strong>Сценарий</strong><span>Кто что делает и что должно измениться?</span><textarea rows="4"></textarea></label><label><strong>Селекторы</strong><span>Какие элементы нужно найти в DOM?</span><textarea rows="4"></textarea></label><label><strong>Состояния</strong><span>Какие два состояния должен различать код?</span><textarea rows="4"></textarea></label><label><strong>Отладка</strong><span>На каком шаге возникло расхождение и как его нашли?</span><textarea rows="4"></textarea></label>
+</div>
+<div class="lesson-notebook__actions"><button class="button button-primary" type="button">Скачать мои записи</button></div>
+</div></section><section class="lesson-block" aria-labelledby="career-title"><p class="section-index">10 · профессиональная рефлексия</p>
+<h2 id="career-title">Что именно ты сегодня попробовал</h2>
+<div class="career-reflection">
+<div>
+<span>Действия из реальной проектной работы</span><p>формализация сценария, работа с DOM и событиями, пошаговая отладка и проверка состояний</p>
+</div>
+<blockquote>Тебе было интереснее продумывать логику, наблюдать результат или искать причину ошибки?</blockquote>
+</div>
+<ol class="question-list">
+<li>Какая проверка помогла найти ошибку?</li>
+<li>Было ли интереснее придумать сценарий или реализовать его?</li>
+<li>Какое действие ты теперь можешь повторить без подсказки?</li>
+</ol>
+<p class="boundary-note">Ответы описывают твой опыт на этом занятии. Они не определяют способности, профессиональную пригодность или окончательный выбор профессии.</p></section><section id="finish" class="lesson-finish" aria-labelledby="finish-title"><div>
+<p class="eyebrow">Контрольная версия</p>
+<h2 id="finish-title">Сохрани результат и только затем продолжай</h2>
+<p>Создай копию папки с названием <code>checkpoint-06-javascript</code>. Не изменяй её после сохранения: это снимок результата занятия.</p>
+</div>
+<button class="button completion-button " type="button">Отметить занятие пройденным</button></section><nav class="workshop-nav" aria-label="Переход между занятиями"><a href="../responsive-accessible/index.html"><small>Предыдущее занятие</small><span>5. Адаптивность и доступность</span></a><a href="../testing-publishing/index.html"><small>Следующее занятие</small><span>7. Тестирование</span></a></nav></article><aside class="lesson-side" aria-label="Навигация и помощь"><div class="lesson-side__nav">
+<p>На этой странице</p>
+<a href="#start">Подготовка</a><a href="#theory">Короткая теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#notebook">Рабочая тетрадь</a><a href="#finish">Контрольная версия</a>
+</div>
+<div class="lesson-side__card">
+<p class="eyebrow">Офлайн-вариант</p>
+<p>Локальный script.js и консоль браузера не требуют подключения к интернету.</p>
+</div>
+<div class="lesson-side__card lesson-resource-links">
+<p class="eyebrow">Материалы занятия</p>
+<a href="../../downloads/v3/presentations/MK06_JavaScript_interaction.pptx" download="">Презентация · PPTX</a><a href="../../downloads/v3/Tekhnologicheskie_karty_8_master_klassov.docx" download="">Технологические карты · DOCX</a><a href="../../downloads/v3/Tekhnologicheskie_karty_8_master_klassov.pdf" download="">Версия для печати · PDF</a>
+</div>
+<div class="lesson-side__card">
+<p class="eyebrow">Как попросить помощь</p>
+<ol>
+<li>Назови ожидаемый результат.</li>
+<li>Покажи последний рабочий шаг.</li>
+<li>Опиши, что получилось фактически.</li>
+</ol>
+</div>
+<a class="button button-quiet" href="../../handbook/index.html">Открыть справочник</a></aside>
+</div></section></main><footer class="site-footer"><div class="shell footer-grid">
+<div>
+<a class="brand brand-footer" href="../../index.html"><span aria-hidden="true">&lt;/&gt;</span><strong>Веб-проект</strong></a><p>Информационно-методический сайт серии профориентационных мастер-классов по веб-технологиям для учащихся 8–9 классов.</p>
+</div>
+<div>
+<h2>Разделы</h2>
+<a href="../../program/index.html">О программе</a><a href="../index.html">Все занятия</a><a href="../../examples/index.html">Примеры</a><a href="../../about-kit/index.html">О комплекте</a>
+</div>
+<div>
+<h2>Важно</h2>
+<p>Материалы помогают осмыслить первый опыт, но не используются для профотбора и не определяют способности учащегося.</p>
+</div>
+</div>
+<div class="shell footer-bottom">
+<span>Комплект 3.0 · 31 июля 2026</span><span>Разработчик: Федосеев Павел Алексеевич</span>
+</div></footer><script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Тестирование и публикация — Веб-проект</title>
+<meta name="description" content="Ты составишь короткий план проверки, протестируешь проект партнёра и исправишь приоритетные дефекты. Публикация добровольна: полноценным результатом считается и локальный архив.">
+<link rel="shortcut icon" href="../../favicon.svg">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body data-root-prefix="../../" data-page="workshops/testing-publishing/index.html">
+<a class="skip-link" href="#main-content">Перейти к содержанию</a><header class="site-header"><div class="shell header-inner">
+<a class="brand" aria-label="Веб-проект — на главную" href="../../index.html"><span aria-hidden="true">&lt;/&gt;</span><span class="brand-copy"><strong>Веб-проект</strong><small>8 практических занятий</small></span></a><nav class="desktop-nav" aria-label="Основная навигация"><a aria-current="page" href="../index.html">Маршрут</a><a href="../../handbook/index.html">Справочник</a><a href="../../students/index.html">Рабочая тетрадь</a><a href="../../teachers/index.html">Педагогу</a><a href="../../downloads/index.html">Скачать</a></nav><details class="mobile-menu"><summary>Меню</summary><nav aria-label="Мобильная навигация"><a aria-current="page" href="../index.html">Маршрут</a><a href="../../handbook/index.html">Справочник</a><a href="../../students/index.html">Рабочая тетрадь</a><a href="../../teachers/index.html">Педагогу</a><a href="../../downloads/index.html">Скачать</a><a href="../../diagnostics/index.html">Диагностика</a><a href="../../safety/index.html">Безопасность</a></nav></details>
+</div></header><main id="main-content"><section class="lesson-hero"><div class="shell">
+<nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="../../index.html">Главная</a><span aria-hidden="true">/</span><a href="../index.html">Маршрут</a><span aria-hidden="true">/</span><span>Занятие 7</span></nav><div class="lesson-hero__grid">
+<div class="lesson-hero__copy">
+<p class="eyebrow">Занятие 7 из 8 · 90 минут</p>
+<h1>Тестирование и публикация</h1>
+<p class="lesson-question">Как доказать готовность проекта фактами, а не ощущением автора?</p>
+<p class="lesson-lead">Ты составишь короткий план проверки, протестируешь проект партнёра и исправишь приоритетные дефекты. Публикация добровольна: полноценным результатом считается и локальный архив.</p>
+<div class="lesson-hero__actions">
+<a class="button button-primary" href="#practice">Перейти к практике</a><a class="button button-quiet" href="#notebook">Открыть рабочую тетрадь</a><a class="button button-secondary" href="../../downloads/v3/presentations/MK07_testing_publication.pptx" download="">Скачать презентацию</a>
+</div>
+</div>
+<aside class="lesson-result" aria-labelledby="lesson-result-title"><p>Контрольная точка занятия</p>
+<h2 id="lesson-result-title">Отчёт о тестировании и исправленная сохранённая версия</h2>
+<ul>
+<li>составлен короткий план проверки</li>
+<li>дефект описан воспроизводимо</li>
+<li>исправления выполнены по приоритету</li>
+</ul>
+<span>Сегодня ты пробуешь функцию: <strong>Тестировщик и специалист сопровождения</strong></span></aside>
+</div>
+</div></section><nav class="lesson-jump" aria-label="Разделы занятия"><div class="shell">
+<a href="#start">Старт</a><a href="#theory">Разобраться</a><a href="#practice">Сделать</a><a href="#check">Проверить</a><a href="#notebook">Записать</a><a href="#finish">Завершить</a>
+</div></nav><section class="section lesson-section"><div class="shell lesson-layout">
+<article class="lesson-main"><section id="start" class="lesson-block" aria-labelledby="start-title"><p class="section-index">01 · перед работой</p>
+<h2 id="start-title">Что нужно понять и подготовить</h2>
+<div class="lesson-goal">
+<span>Цель понятным языком</span><p>К концу занятия проект пройдёт взаимное тестирование, приоритетный дефект будет исправлен, а результат — подготовлен к безопасной демонстрации.</p>
+</div>
+<div class="lesson-two-columns">
+<div>
+<h3>Понадобится</h3>
+<ul class="plain-checks">
+<li>чистая копия проекта и исходный бриф</li>
+<li>тестовый чек-лист и форма отчёта о дефекте</li>
+<li>партнёр, другой браузер или другой размер экрана</li>
+</ul>
+</div>
+<div>
+<h3>До начала занятия</h3>
+<ul class="plain-checks">
+<li>Сделай копию текущей версии до начала исправлений.</li>
+<li>Открой бриф, рубрику и чек-листы.</li>
+<li>Реши заранее: локальная демонстрация или добровольная публикация.</li>
+</ul>
+</div>
+</div>
+<details class="lesson-plan"><summary><span>План на 90 минут</span>Посмотреть этапы и контроль времени</summary><ol class="timeline">
+<li>
+<div class="time">10<span>мин</span>
+</div>
+<div>
+<h3>Поиск дефектов</h3>
+<p>Классифицируешь проблемы намеренно ошибочной страницы.</p>
+<strong>Результат: Категории дефектов</strong>
+</div>
+</li>
+<li>
+<div class="time">10<span>мин</span>
+</div>
+<div>
+<h3>Инструкция тестировщика</h3>
+<p>Записываешь шаги, ожидаемый и фактический результат.</p>
+<strong>Результат: Шаблон отчёта</strong>
+</div>
+</li>
+<li>
+<div class="time">25<span>мин</span>
+</div>
+<div>
+<h3>Парное тестирование</h3>
+<p>Проверяешь проект партнёра по брифу, доступности и поведению.</p>
+<strong>Результат: Список дефектов</strong>
+</div>
+</li>
+<li>
+<div class="time">20<span>мин</span>
+</div>
+<div>
+<h3>Исправления</h3>
+<p>Исправляешь критические и важные проблемы, затем проверяешь повторно.</p>
+<strong>Результат: Готовая версия</strong>
+</div>
+</li>
+<li>
+<div class="time">20<span>мин</span>
+</div>
+<div>
+<h3>Публикация или архив</h3>
+<p>Публикуешь с разрешения или создаёшь переносимый ZIP-архив.</p>
+<strong>Результат: Ссылка или архив</strong>
+</div>
+</li>
+<li>
+<div class="time">5<span>мин</span>
+</div>
+<div>
+<h3>Рефлексия</h3>
+<p>Объясняешь, почему найденный дефект — полезный результат проверки.</p>
+<strong>Результат: Запись</strong>
+</div>
+</li>
+</ol></details></section><section id="theory" class="lesson-block" aria-labelledby="theory-title"><p class="section-index">02 · коротко о главном</p>
+<h2 id="theory-title">Разберись перед практикой</h2>
+<p class="section-lead">Не заучивай определения. Открой пояснение, найди связь со своим проектом и только затем переходи к действиям.</p>
+<dl class="term-grid">
+<div>
+<dt>Тестовый сценарий</dt>
+<dd>последовательность шагов и ожидаемый результат проверки</dd>
+</div>
+<div>
+<dt>Дефект</dt>
+<dd>расхождение между ожидаемым и фактическим поведением</dd>
+</div>
+<div>
+<dt>Приоритет</dt>
+<dd>очерёдность исправления с учётом влияния на пользователя</dd>
+</div>
+<div>
+<dt>Регрессионная проверка</dt>
+<dd>повторная проверка старых функций после изменения</dd>
+</div>
+<div>
+<dt>Публикация</dt>
+<dd>размещение проекта в среде, где его могут открыть другие люди</dd>
+</div>
+</dl>
+<div class="explainer-stack">
+<details open=""><summary>Тестировщик описывает факты</summary><p>Запись «плохая кнопка» не позволяет повторить проблему. Полезный отчёт содержит условия, шаги, ожидаемый и фактический результат.</p>
+<div>
+<strong>Запомни:</strong> Где → что сделал → что ожидал → что произошло.</div></details><details><summary>Дефекты исправляют по влиянию</summary><p>Сначала устраняют то, что блокирует основное действие, затем проблемы чтения и доступности, и только после — небольшие визуальные расхождения.</p>
+<div>
+<strong>Запомни:</strong> Количество найденных ошибок не равно качеству проекта; важна работа с ними.</div></details><details><summary>Публикация не обязательна</summary><p>Полноценным результатом может быть ZIP-архив и локальная демонстрация. Открытая публикация требует отдельной проверки данных, прав на материалы и согласованного доступа.</p>
+<div>
+<strong>Запомни:</strong> Если хотя бы одно условие безопасности не выполнено, выбирай локальный показ.</div></details>
+</div></section><section id="practice" class="lesson-block" aria-labelledby="practice-title"><p class="section-index">03 · основная практика</p>
+<h2 id="practice-title">Сделай по шагам</h2>
+<p class="section-lead">После каждого шага остановись и проверь результат. Если проверка не проходит, не переходи дальше — открой карточки помощи ниже.</p>
+<ol class="practice-steps">
+<li>
+<div class="practice-steps__number">01</div>
+<div class="practice-steps__body">
+<h3>Подготовь чистую проверку</h3>
+<ol>
+<li>Сделай резервную копию проекта.</li>
+<li>Открой страницу из новой распакованной папки.</li>
+<li>Вернись к брифу и выпиши главное действие пользователя.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> Проект не зависит от случайных файлов за пределами своей папки.</p>
+</div>
+</div>
+</li>
+<li>
+<div class="practice-steps__number">02</div>
+<div class="practice-steps__body">
+<h3>Составь план тестирования</h3>
+<ol>
+<li>Добавь проверки навигации, ссылок, узкого экрана и клавиатуры.</li>
+<li>Добавь интерактивный сценарий, изображения, текст и отсутствие лишних данных.</li>
+<li>Для каждого пункта укажи ожидаемый результат.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> План охватывает требования брифа и может быть выполнен другим человеком.</p>
+</div>
+</div>
+</li>
+<li>
+<div class="practice-steps__number">03</div>
+<div class="practice-steps__body">
+<h3>Проведи взаимное тестирование</h3>
+<ol>
+<li>Не объясняй партнёру, как пользоваться страницей.</li>
+<li>Наблюдай за действиями и фиксируй расхождения.</li>
+<li>Оформи хотя бы один дефект с точными шагами.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> Другой участник может повторить дефект по записи без устного пояснения.</p>
+</div>
+</div>
+</li>
+<li>
+<div class="practice-steps__number">04</div>
+<div class="practice-steps__body">
+<h3>Исправь по приоритету</h3>
+<ol>
+<li>Отдели блокирующие, важные и незначительные проблемы.</li>
+<li>Исправь сначала дефект, мешающий главному сценарию.</li>
+<li>Повтори исходный тест и соседние функции.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> В отчёте есть результат повторной проверки, а новое изменение не сломало прежние действия.</p>
+</div>
+</div>
+</li>
+<li>
+<div class="practice-steps__number">05</div>
+<div class="practice-steps__body">
+<h3>Выбери способ демонстрации</h3>
+<ol>
+<li>Проверь данные, изображения, секреты, ссылки и согласия.</li>
+<li>Если публикация не нужна или не согласована, создай ZIP и покажи проект локально.</li>
+<li>При разрешённой публикации после размещения открой адрес в приватном окне.</li>
+</ol>
+<div class="step-check">
+<span aria-hidden="true">✓</span><p><strong>Проверь себя:</strong> Выбор режима обоснован безопасностью, а не оценкой качества участника.</p>
+</div>
+</div>
+</li>
+</ol>
+<div class="result-levels">
+<div>
+<span>Сначала — обязательный минимум</span><h3>Базовый результат</h3>
+<ul class="plain-checks">
+<li>Отчёт содержит шаги, ожидаемый и фактический результат.</li>
+<li>Приоритетные дефекты исправлены и проверены повторно.</li>
+<li>В проекте нет лишних персональных данных и сомнительных материалов.</li>
+<li>Архив открывается на другом компьютере.</li>
+</ul>
+</div>
+<div>
+<span>Только если минимум уже готов</span><h3>Задание со звёздочкой</h3>
+<p>Проверь проект в двух браузерах и опиши различия без общих фраз.</p>
+</div>
+</div></section><section class="lesson-block" aria-labelledby="mistakes-title"><p class="section-index">04 · если что-то пошло не так</p>
+<h2 id="mistakes-title">Типичные ошибки и точные исправления</h2>
+<div class="mistake-list">
+<article><h3>Отчёт содержит только «не работает»</h3>
+<dl>
+<div>
+<dt>Почему так происходит</dt>
+<dd>нет условий и шагов для повторения</dd>
+</div>
+<div>
+<dt>Что сделать</dt>
+<dd>добавить среду, действия, ожидание и фактический результат</dd>
+</div>
+</dl></article><article><h3>Партнёр полностью переделывает дизайн</h3>
+<dl>
+<div>
+<dt>Почему так происходит</dt>
+<dd>проверка превратилась в оценку вкуса</dd>
+</div>
+<div>
+<dt>Что сделать</dt>
+<dd>сопоставлять страницу с брифом, сценарием и критериями</dd>
+</div>
+</dl></article><article><h3>После исправления проверяется только одна кнопка</h3>
+<dl>
+<div>
+<dt>Почему так происходит</dt>
+<dd>не выполнена регрессионная проверка</dd>
+</div>
+<div>
+<dt>Что сделать</dt>
+<dd>повторить основной маршрут и связанные функции</dd>
+</div>
+</dl></article><article><h3>Проект публикуется ради отметки</h3>
+<dl>
+<div>
+<dt>Почему так происходит</dt>
+<dd>открытый адрес ошибочно считается обязательным результатом</dd>
+</div>
+<div>
+<dt>Что сделать</dt>
+<dd>использовать равноценную локальную демонстрацию и архив</dd>
+</div>
+</dl></article>
+</div></section><section class="lesson-block" aria-labelledby="help-title"><p class="section-index">05 · помощь без готового ответа</p>
+<h2 id="help-title">Открывай подсказки по одной</h2>
+<p class="section-lead">Начни с вопроса. Алгоритм открывай, если не помогло. Готовая опора нужна только после собственной попытки.</p>
+<div class="help-stack help-stack--large">
+<details><summary><span>Уровень 1</span>Формулировка</summary><p>Не «кнопка сломана», а что сделал пользователь, что ожидал и что произошло.</p></details><details><summary><span>Уровень 2</span>Приоритет</summary><p>Сначала безопасность и недоступное содержание, затем неработающие действия, после — оформление.</p></details><details><summary><span>Уровень 3</span>Шаблон дефекта</summary><p>Шаги: … Ожидалось: … Получено: … Среда: … Приоритет: …</p></details>
+</div></section><section id="check" class="lesson-block" aria-labelledby="check-title"><p class="section-index">06 · контроль качества</p>
+<h2 id="check-title">Самопроверка перед сохранением</h2>
+<p class="section-lead">Отметка означает не «я читал этот пункт», а «я выполнил проверку и могу показать результат».</p>
+<div class="interactive-checklist">
+<div class="interactive-checklist__summary" aria-live="polite">
+<div>
+<strong>Загрузка…</strong><span>критериев подтверждено</span>
+</div>
+<div class="mini-progress" role="progressbar" aria-label="Выполнение самопроверки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div>
+</div>
+<ul>
+<li>
+<input id="check-testing-publishing-0" type="checkbox"><label for="check-testing-publishing-0">Проверены обязательные требования брифа.</label>
+</li>
+<li>
+<input id="check-testing-publishing-1" type="checkbox"><label for="check-testing-publishing-1">Все внутренние ссылки и кнопки работают.</label>
+</li>
+<li>
+<input id="check-testing-publishing-2" type="checkbox"><label for="check-testing-publishing-2">Пройдены мобильная и клавиатурная проверки.</label>
+</li>
+<li>
+<input id="check-testing-publishing-3" type="checkbox"><label for="check-testing-publishing-3">Источники изображений допустимы.</label>
+</li>
+<li>
+<input id="check-testing-publishing-4" type="checkbox"><label for="check-testing-publishing-4">Публикация не требуется для завершения занятия.</label>
+</li>
+</ul>
+<p class="local-note">Отметки хранятся только в этом браузере и не передаются на сайт.</p>
+</div></section><section class="lesson-block" aria-labelledby="files-title"><p class="section-index">07 · порядок в проекте</p>
+<h2 id="files-title">Что должно остаться после занятия</h2>
+<div class="file-manifest">
+<div>
+<code>test-plan.txt</code><p>сценарии и ожидаемые результаты</p>
+</div>
+<div>
+<code>defect-report.txt</code><p>найденные проблемы, приоритет и перепроверка</p>
+</div>
+<div>
+<code>project-final.zip или согласованная ссылка</code><p>безопасный способ демонстрации</p>
+</div>
+<div>
+<code>checkpoints/checkpoint-07-tested/</code><p>проверенная версия после исправлений</p>
+</div>
+</div></section><section id="notebook" class="lesson-block" aria-labelledby="notebook-title"><p class="section-index">08 · зафиксировать решения</p>
+<h2 id="notebook-title">Заполни рабочую тетрадь</h2>
+<p class="section-lead">Записи пригодятся при следующем занятии и на защите. Они сохраняются только в браузере — скачай файл в папку проекта.</p>
+<div class="lesson-notebook">
+<div class="lesson-notebook__head">
+<div>
+<span>Рабочая тетрадь</span><strong>Загрузка записей…</strong>
+</div>
+<p>Ответы сохраняются автоматически только на этом устройстве.</p>
+</div>
+<div class="lesson-notebook__fields">
+<label><strong>Сценарий</strong><span>Какие шаги выполняет тестировщик?</span><textarea rows="4"></textarea></label><label><strong>Ожидание и факт</strong><span>Что должно было произойти и что произошло?</span><textarea rows="4"></textarea></label><label><strong>Приоритет</strong><span>Насколько проблема мешает главному действию?</span><textarea rows="4"></textarea></label><label><strong>Повторная проверка</strong><span>Что проверено после исправления?</span><textarea rows="4"></textarea></label>
+</div>
+<div class="lesson-notebook__actions"><button class="button button-primary" type="button">Скачать мои записи</button></div>
+</div></section><section class="lesson-block" aria-labelledby="career-title"><p class="section-index">09 · профессиональная рефлексия</p>
+<h2 id="career-title">Что именно ты сегодня попробовал</h2>
+<div class="career-reflection">
+<div>
+<span>Действия из реальной проектной работы</span><p>планирование проверки, воспроизводимое описание дефекта, приоритизация и подготовка выпуска</p>
+</div>
+<blockquote>Было ли тебе интересно искать расхождения, точно их описывать и подтверждать исправление?</blockquote>
+</div>
+<ol class="question-list">
+<li>Какой дефект оказался самым важным?</li>
+<li>Что помогло описать проблему без оценки автора?</li>
+<li>Интересно ли тебе искать причины и подтверждать исправления?</li>
+</ol>
+<p class="boundary-note">Ответы описывают твой опыт на этом занятии. Они не определяют способности, профессиональную пригодность или окончательный выбор профессии.</p></section><section id="finish" class="lesson-finish" aria-labelledby="finish-title"><div>
+<p class="eyebrow">Контрольная версия</p>
+<h2 id="finish-title">Сохрани результат и только затем продолжай</h2>
+<p>Создай копию папки с названием <code>checkpoint-07-tested</code>. Не изменяй её после сохранения: это снимок результата занятия.</p>
+</div>
+<button class="button completion-button " type="button">Отметить занятие пройденным</button></section><nav class="workshop-nav" aria-label="Переход между занятиями"><a href="../javascript-interaction/index.html"><small>Предыдущее занятие</small><span>6. JavaScript-сценарий</span></a><a href="../defense-reflection/index.html"><small>Следующее занятие</small><span>8. Защита и рефлексия</span></a></nav></article><aside class="lesson-side" aria-label="Навигация и помощь"><div class="lesson-side__nav">
+<p>На этой странице</p>
+<a href="#start">Подготовка</a><a href="#theory">Короткая теория</a><a href="#practice">Практика</a><a href="#check">Самопроверка</a><a href="#notebook">Рабочая тетрадь</a><a href="#finish">Контрольная версия</a>
+</div>
+<div class="lesson-side__card">
+<p class="eyebrow">Офлайн-вариант</p>
+<p>Создай ZIP-архив проекта и открой index.html из распакованной копии на другом компьютере.</p>
+</div>
+<div class="lesson-side__card lesson-resource-links">
+<p class="eyebrow">Материалы занятия</p>
+<a href="../../downloads/v3/presentations/MK07_testing_publication.pptx" download="">Презентация · PPTX</a><a href="../../downloads/v3/Tekhnologicheskie_karty_8_master_klassov.docx" download="">Технологические карты · DOCX</a><a href="../../downloads/v3/Tekhnologicheskie_karty_8_master_klassov.pdf" download="">Версия для печати · PDF</a>
+</div>
+<div class="lesson-side__card">
+<p class="eyebrow">Как попросить помощь</p>
+<ol>
+<li>Назови ожидаемый результат.</li>
+<li>Покажи последний рабочий шаг.</li>
+<li>Опиши, что получилось фактически.</li>
+</ol>
+</div>
+<a class="button button-quiet" href="../../handbook/index.html">Открыть справочник</a></aside>
+</div></section></main><footer class="site-footer"><div class="shell footer-grid">
+<div>
+<a class="brand brand-footer" href="../../index.html"><span aria-hidden="true">&lt;/&gt;</span><strong>Веб-проект</strong></a><p>Информационно-методический сайт серии профориентационных мастер-классов по веб-технологиям для учащихся 8–9 классов.</p>
+</div>
+<div>
+<h2>Разделы</h2>
+<a href="../../program/index.html">О программе</a><a href="../index.html">Все занятия</a><a href="../../examples/index.html">Примеры</a><a href="../../about-kit/index.html">О комплекте</a>
+</div>
+<div>
+<h2>Важно</h2>
+<p>Материалы помогают осмыслить первый опыт, но не используются для профотбора и не определяют способности учащегося.</p>
+</div>
+</div>
+<div class="shell footer-bottom">
+<span>Комплект 3.0 · 31 июля 2026</span><span>Разработчик: Федосеев Павел Алексеевич</span>
+</div></footer><script src="../../assets/site.js" defer></script>
+</body>
+</html>

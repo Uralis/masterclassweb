@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Справочник по веб-проекту — Веб-проект</title>
+<meta name="description" content="Понятный справочник для учащихся 8–9 классов: этапы веб-разработки, роли, HTML, CSS, JavaScript, доступность и тестирование.">
+<link rel="shortcut icon" href="../favicon.svg">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-page="handbook/index.html">
+<a class="skip-link" href="#main-content">Перейти к содержанию</a><header class="site-header"><div class="shell header-inner">
+<a class="brand" aria-label="Веб-проект — на главную" href="../index.html"><span aria-hidden="true">&lt;/&gt;</span><span class="brand-copy"><strong>Веб-проект</strong><small>8 практических занятий</small></span></a><nav class="desktop-nav" aria-label="Основная навигация"><a href="../workshops/index.html">Маршрут</a><a aria-current="page" href="index.html">Справочник</a><a href="../students/index.html">Рабочая тетрадь</a><a href="../teachers/index.html">Педагогу</a><a href="../downloads/index.html">Скачать</a></nav><details class="mobile-menu"><summary>Меню</summary><nav aria-label="Мобильная навигация"><a href="../workshops/index.html">Маршрут</a><a aria-current="page" href="index.html">Справочник</a><a href="../students/index.html">Рабочая тетрадь</a><a href="../teachers/index.html">Педагогу</a><a href="../downloads/index.html">Скачать</a><a href="../diagnostics/index.html">Диагностика</a><a href="../safety/index.html">Безопасность</a></nav></details>
+</div></header><main id="main-content"><section class="page-hero"><div class="shell page-hero-inner">
+<p class="eyebrow">Справочник учащегося</p>
+<h1>Веб-разработка без туманных слов</h1>
+<p>Здесь собрана общая картина проекта: кто и что делает, как связаны HTML, CSS и JavaScript, почему проверка начинается до публикации и где искать причину ошибки.</p>
+<div class="button-row">
+<a class="button button-primary" href="../workshops/index.html">Перейти к занятиям</a><a class="button button-quiet" href="#glossary">Найти термин</a>
+</div>
+</div></section><section class="section handbook-section"><div class="shell handbook-layout">
+<article class="handbook-main"><section id="process" aria-labelledby="process-title"><p class="section-index">01 · общая картина</p>
+<h2 id="process-title">Как небольшой сайт проходит путь от идеи до показа</h2>
+<p class="section-lead">Этапы связаны. Если бриф изменился, прототип и критерии тоже нужно уточнить. Если тестирование нашло барьер, проект возвращается к коду и снова проходит проверку.</p>
+<ol class="lifecycle-map">
+<li>
+<span>1</span><div>
+<h3>Бриф</h3>
+<p>Понять пользователя, задачу, содержание и ограничения.</p>
+</div>
+</li>
+<li>
+<span>2</span><div>
+<h3>Прототип</h3>
+<p>Проверить путь и структуру до начала программирования.</p>
+</div>
+</li>
+<li>
+<span>3</span><div>
+<h3>HTML</h3>
+<p>Описать смысловую структуру и содержание страницы.</p>
+</div>
+</li>
+<li>
+<span>4</span><div>
+<h3>CSS</h3>
+<p>Реализовать визуальную систему, компоненты и сетку.</p>
+</div>
+</li>
+<li>
+<span>5</span><div>
+<h3>Адаптивность</h3>
+<p>Исправить поведение на узком экране и барьеры доступности.</p>
+</div>
+</li>
+<li>
+<span>6</span><div>
+<h3>JavaScript</h3>
+<p>Добавить одну полезную реакцию на действие пользователя.</p>
+</div>
+</li>
+<li>
+<span>7</span><div>
+<h3>Тестирование</h3>
+<p>Сравнить ожидаемый и фактический результат, исправить дефекты.</p>
+</div>
+</li>
+<li>
+<span>8</span><div>
+<h3>Защита</h3>
+<p>Объяснить решения, ограничения, вклад и следующий шаг.</p>
+</div>
+</li>
+</ol>
+<div class="note-box">
+<strong>Это упрощённая учебная модель</strong><p>В реальном проекте этапы могут повторяться, выполняться параллельно и включать серверную часть, базы данных, аналитику, безопасность и сопровождение. В серии оставлен минимальный цикл, который можно пройти целиком.</p>
+</div></section><section id="roles" aria-labelledby="roles-title"><p class="section-index">02 · веб-команда</p>
+<h2 id="roles-title">Роль означает действие, а не ярлык</h2>
+<p class="section-lead">Один специалист может выполнять несколько функций, а одна задача часто требует совместной работы. На мастер-классах ты пробуешь действия, но не проходишь профессиональный отбор.</p>
+<div class="role-reference">
+<article><h3>Координатор / продуктовый специалист</h3>
+<dl>
+<div>
+<dt>Главный вопрос</dt>
+<dd>зачем нужен проект и что считать готовым результатом</dd>
+</div>
+<div>
+<dt>Примеры действий</dt>
+<dd>задаёт вопросы, согласует бриф, следит за ограничениями</dd>
+</div>
+</dl></article><article><h3>UX/UI-дизайнер</h3>
+<dl>
+<div>
+<dt>Главный вопрос</dt>
+<dd>как пользователь найдёт нужное и поймёт интерфейс</dd>
+</div>
+<div>
+<dt>Примеры действий</dt>
+<dd>строит сценарий, прототип, иерархию и визуальную систему</dd>
+</div>
+</dl></article><article><h3>Контент-специалист</h3>
+<dl>
+<div>
+<dt>Главный вопрос</dt>
+<dd>что именно сообщить и как сделать текст понятным</dd>
+</div>
+<div>
+<dt>Примеры действий</dt>
+<dd>организует содержание, пишет заголовки, сокращает и проверяет формулировки</dd>
+</div>
+</dl></article><article><h3>Фронтенд-разработчик</h3>
+<dl>
+<div>
+<dt>Главный вопрос</dt>
+<dd>как реализовать структуру, оформление и поведение в браузере</dd>
+</div>
+<div>
+<dt>Примеры действий</dt>
+<dd>работает с HTML, CSS, JavaScript, документацией и отладкой</dd>
+</div>
+</dl></article><article><h3>Тестировщик</h3>
+<dl>
+<div>
+<dt>Главный вопрос</dt>
+<dd>где результат расходится с требованиями и мешает пользователю</dd>
+</div>
+<div>
+<dt>Примеры действий</dt>
+<dd>планирует проверки, воспроизводит дефекты и подтверждает исправления</dd>
+</div>
+</dl></article><article><h3>Специалист по доступности</h3>
+<dl>
+<div>
+<dt>Главный вопрос</dt>
+<dd>можно ли получить содержание и выполнить действие в разных условиях</dd>
+</div>
+<div>
+<dt>Примеры действий</dt>
+<dd>проверяет клавиатуру, фокус, заголовки, alt, масштаб и контраст</dd>
+</div>
+</dl></article>
+</div></section><section id="files" aria-labelledby="files-title"><p class="section-index">03 · устройство проекта</p>
+<h2 id="files-title">Три технологии отвечают за разные части результата</h2>
+<div class="technology-compare">
+<article><span class="technology-badge technology-badge--html">HTML</span><h3>Смысл и структура</h3>
+<p>Заголовки, абзацы, ссылки, изображения, разделы и их назначение. HTML должен оставаться логичным даже без оформления.</p>
+<code>&lt;button type="button"&gt;Показать&lt;/button&gt;</code></article><article><span class="technology-badge technology-badge--css">CSS</span><h3>Вид и компоновка</h3>
+<p>Цвет, шрифт, размеры, отступы, состояния, сетка и перестройка на разных экранах.</p>
+<code>.button { color: white; }</code></article><article><span class="technology-badge technology-badge--js">JS</span><h3>Поведение</h3>
+<p>Реакция на события, изменение состояния и содержимого страницы без отправки нового HTML-файла.</p>
+<code>button.addEventListener('click', open)</code></article>
+</div>
+<div class="browser-flow" aria-label="Как браузер собирает страницу">
+<div>
+<span>1</span><strong>Читает HTML</strong><p>строит структуру документа</p>
+</div>
+<div>
+<span>2</span><strong>Применяет CSS</strong><p>рассчитывает внешний вид</p>
+</div>
+<div>
+<span>3</span><strong>Запускает JavaScript</strong><p>добавляет поведение</p>
+</div>
+<div>
+<span>4</span><strong>Показывает результат</strong><p>реагирует на действия</p>
+</div>
+</div>
+<div class="folder-tree">
+<p>Рекомендуемая папка учебного проекта</p>
+<pre>my-project/
+├── index.html
+├── styles.css
+├── script.js
+├── images/
+├── notes/
+└── checkpoints/
+    ├── checkpoint-01-brief/
+    └── …</pre>
+</div></section><section id="quality" aria-labelledby="quality-title"><p class="section-index">04 · качество</p>
+<h2 id="quality-title">Работает — ещё не значит удобно и безопасно</h2>
+<div class="quality-grid">
+<article><span>Содержание</span><h3>Понятно без автора</h3>
+<ul>
+<li>заголовки передают смысл разделов;</li>
+<li>главное действие сформулировано конкретно;</li>
+<li>нет текста, не связанного с брифом.</li>
+</ul></article><article><span>Интерфейс</span><h3>Не создаёт барьеров</h3>
+<ul>
+<li>страница работает на узком экране;</li>
+<li>фокус заметен при навигации Tab;</li>
+<li>смысл не передаётся только цветом.</li>
+</ul></article><article><span>Поведение</span><h3>Предсказуемо повторяется</h3>
+<ul>
+<li>ссылки ведут к ожидаемым местам;</li>
+<li>интерактивность работает несколько раз;</li>
+<li>ошибки описываются воспроизводимо.</li>
+</ul></article><article><span>Безопасность</span><h3>Не раскрывает лишнее</h3>
+<ul>
+<li>нет личных контактов и секретных значений;</li>
+<li>изображения используются правомерно;</li>
+<li>публикацию можно заменить локальным показом.</li>
+</ul></article>
+</div></section><section id="debug" aria-labelledby="debug-title"><p class="section-index">05 · отладка</p>
+<h2 id="debug-title">Что делать, когда «ничего не работает»</h2>
+<ol class="debug-algorithm">
+<li>
+<span>1</span><div>
+<h3>Назови ожидаемый результат</h3>
+<p>Не «сделать красиво», а «при нажатии блок открывается».</p>
+</div>
+</li>
+<li>
+<span>2</span><div>
+<h3>Найди последний рабочий шаг</h3>
+<p>Проверь файл, подключение, селектор, событие и состояние по очереди.</p>
+</div>
+</li>
+<li>
+<span>3</span><div>
+<h3>Измени только одну вещь</h3>
+<p>Несколько одновременных правок скрывают настоящую причину.</p>
+</div>
+</li>
+<li>
+<span>4</span><div>
+<h3>Проверь снова в тех же условиях</h3>
+<p>Исправление подтверждается повторением исходного сценария.</p>
+</div>
+</li>
+<li>
+<span>5</span><div>
+<h3>Сохрани рабочую контрольную версию</h3>
+<p>К ней можно вернуться, если следующее изменение окажется неудачным.</p>
+</div>
+</li>
+</ol></section><section id="glossary" aria-labelledby="glossary-title"><p class="section-index">06 · словарь</p>
+<h2 id="glossary-title">Термины, которые встречаются на занятиях</h2>
+<dl class="glossary-list">
+<div>
+<dt>Адаптивность</dt>
+<dd>перестройка интерфейса под разные размеры экрана</dd>
+</div>
+<div>
+<dt>Alt</dt>
+<dd>текстовая замена смысла содержательного изображения</dd>
+</div>
+<div>
+<dt>Атрибут</dt>
+<dd>дополнительная настройка HTML-элемента</dd>
+</div>
+<div>
+<dt>Бриф</dt>
+<dd>короткое согласованное описание задачи и ограничений</dd>
+</div>
+<div>
+<dt>Браузер</dt>
+<dd>программа, которая получает, разбирает и показывает веб-документ</dd>
+</div>
+<div>
+<dt>Доступность</dt>
+<dd>возможность использовать содержание в разных условиях и разными способами</dd>
+</div>
+<div>
+<dt>DOM</dt>
+<dd>объектное представление HTML-документа для JavaScript</dd>
+</div>
+<div>
+<dt>Интерфейс</dt>
+<dd>элементы, через которые человек получает информацию и выполняет действия</dd>
+</div>
+<div>
+<dt>Каскад</dt>
+<dd>правила выбора итоговых CSS-значений</dd>
+</div>
+<div>
+<dt>Компонент</dt>
+<dd>повторяемая часть интерфейса с общим назначением и правилами</dd>
+</div>
+<div>
+<dt>Контраст</dt>
+<dd>различие цветов, размеров или форм, помогающее различать элементы</dd>
+</div>
+<div>
+<dt>Медиазапрос</dt>
+<dd>CSS-условие для изменения оформления при заданных характеристиках</dd>
+</div>
+<div>
+<dt>Прототип</dt>
+<dd>предварительная модель структуры и взаимодействия</dd>
+</div>
+<div>
+<dt>Селектор</dt>
+<dd>способ выбрать HTML-элементы для CSS или JavaScript</dd>
+</div>
+<div>
+<dt>Семантика</dt>
+<dd>смысл элементов и их роль в документе</dd>
+</div>
+<div>
+<dt>Событие</dt>
+<dd>действие, на которое может отреагировать JavaScript</dd>
+</div>
+<div>
+<dt>Тестовый сценарий</dt>
+<dd>шаги, условия и ожидаемый результат проверки</dd>
+</div>
+<div>
+<dt>Фокус</dt>
+<dd>текущий активный элемент при работе с клавиатурой</dd>
+</div>
+<div>
+<dt>Хостинг</dt>
+<dd>среда, из которой опубликованные файлы доступны по адресу</dd>
+</div>
+<div>
+<dt>UX</dt>
+<dd>опыт выполнения пользовательской задачи</dd>
+</div>
+<div>
+<dt>UI</dt>
+<dd>видимые элементы и правила оформления интерфейса</dd>
+</div>
+</dl></section><section id="next" aria-labelledby="next-title"><p class="section-index">07 · куда дальше</p>
+<h2 id="next-title">Как продолжить после серии</h2>
+<p class="section-lead">Выбирай не «профессию навсегда», а следующую проверяемую пробу: один модуль, один небольшой проект или одно улучшение готовой страницы.</p>
+<div class="next-resource-grid">
+<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noreferrer"><span>Официальный учебный ресурс</span><h3>MDN Learn Web Development</h3>
+<p>Последовательные модули для продолжения HTML, CSS и JavaScript.</p></a><a href="https://html.spec.whatwg.org/dev/" target="_blank" rel="noreferrer"><span>Справочник разработчика</span><h3>HTML Standard</h3>
+<p>Точная информация о назначении и правилах HTML-элементов.</p></a><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noreferrer"><span>Стандарт доступности</span><h3>WCAG 2.2</h3>
+<p>Полные критерии, с которыми связан учебный чек-лист.</p></a>
+</div>
+<p class="small-note">Официальные материалы могут быть сложнее школьного справочника. Используй поиск по конкретному термину и проверяй пример в отдельной копии проекта.</p></section></article><aside class="handbook-side" aria-label="Навигация по справочнику"><p>В справочнике</p>
+<a href="#process">Этапы проекта</a><a href="#roles">Роли веб-команды</a><a href="#files">HTML, CSS и JavaScript</a><a href="#quality">Критерии качества</a><a href="#debug">Алгоритм отладки</a><a href="#glossary">Словарь</a><a href="#next">Куда двигаться дальше</a><a class="button button-primary" href="../downloads/index.html">Скачать стартовый проект</a></aside>
+</div></section></main><footer class="site-footer"><div class="shell footer-grid">
+<div>
+<a class="brand brand-footer" href="../index.html"><span aria-hidden="true">&lt;/&gt;</span><strong>Веб-проект</strong></a><p>Информационно-методический сайт серии профориентационных мастер-классов по веб-технологиям для учащихся 8–9 классов.</p>
+</div>
+<div>
+<h2>Разделы</h2>
+<a href="../program/index.html">О программе</a><a href="../workshops/index.html">Все занятия</a><a href="../examples/index.html">Примеры</a><a href="../about-kit/index.html">О комплекте</a>
+</div>
+<div>
+<h2>Важно</h2>
+<p>Материалы помогают осмыслить первый опыт, но не используются для профотбора и не определяют способности учащегося.</p>
+</div>
+</div>
+<div class="shell footer-bottom">
+<span>Комплект 3.0 · 31 июля 2026</span><span>Разработчик: Федосеев Павел Алексеевич</span>
+</div></footer><script src="../assets/site.js" defer></script>
+</body>
+</html>

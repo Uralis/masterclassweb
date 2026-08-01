@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Краткое описание учебного проекта">
+  <title>Название проекта</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="logo" href="#top">Название</a>
+      <nav aria-label="Основная навигация">
+        <a href="#about">О проекте</a>
+        <a href="#features">Возможности</a>
+        <a href="#details">Подробнее</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="container">
+        <p class="eyebrow">Короткая подпись</p>
+        <h1>Главная идея проекта</h1>
+        <p class="lead">Объясните пользу проекта для выбранной аудитории.</p>
+        <a class="button" href="#about">Узнать больше</a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2>О проекте</h2>
+        <p>Расскажите, какую проблему решает страница и для кого она создана.</p>
+      </div>
+    </section>
+
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <h2>Основные возможности</h2>
+        <div class="cards">
+          <article class="card"><h3>Возможность 1</h3><p>Краткое описание.</p></article>
+          <article class="card"><h3>Возможность 2</h3><p>Краткое описание.</p></article>
+          <article class="card"><h3>Возможность 3</h3><p>Краткое описание.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Дополнительная информация</h2>
+        <button class="button" id="detailsButton" type="button" aria-expanded="false" aria-controls="details">
+          Показать подробности
+        </button>
+        <div id="details" hidden>
+          <p>Здесь размещается дополнительный текст проекта.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Учебный проект. Не размещайте личные контакты и домашний адрес.</p>
+    </div>
+  </footer>
+</body>
+</html>

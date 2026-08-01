@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Демонстрационный учебный проект без персональных данных">
+  <title>Клуб идей — демонстрационный проект</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="logo" href="#top">Клуб идей</a>
+      <nav aria-label="Основная навигация">
+        <a href="#about">О клубе</a>
+        <a href="#meetings">Встречи</a>
+        <a href="#join">Как участвовать</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="container">
+        <p class="eyebrow">Школьная инициатива</p>
+        <h1>Идеи становятся понятными проектами</h1>
+        <p class="lead">Учебный пример страницы вымышленного клуба. Здесь нет имён, личных контактов и фотографий участников.</p>
+        <a class="button" href="#meetings">Посмотреть встречи</a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container narrow">
+        <p class="eyebrow">О клубе</p>
+        <h2>Разбираем задачу, ищем решение и учимся его объяснять</h2>
+        <p>На встречах участники работают с нейтральными учебными кейсами: школьное событие, полезная памятка или вымышленная инициатива.</p>
+      </div>
+    </section>
+
+    <section id="meetings" class="section section-alt">
+      <div class="container">
+        <p class="eyebrow">Формат</p>
+        <h2>Три типа встреч</h2>
+        <div class="cards">
+          <article class="card"><span>01</span><h3>Постановка задачи</h3><p>Определяем аудиторию, проблему и критерии.</p></article>
+          <article class="card"><span>02</span><h3>Создание решения</h3><p>Собираем прототип и рабочую версию.</p></article>
+          <article class="card"><span>03</span><h3>Проверка</h3><p>Ищем дефекты и объясняем исправления.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="join" class="section">
+      <div class="container narrow">
+        <p class="eyebrow">Подробности</p>
+        <h2>Что взять на встречу</h2>
+        <button class="button" id="detailsButton" type="button" aria-expanded="false" aria-controls="details">Показать список</button>
+        <div id="details" class="details" hidden>
+          <ul><li>Блокнот или рабочий лист.</li><li>Готовность задавать конкретные вопросы.</li><li>Личные данные и регистрация не нужны.</li></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>Демонстрационный учебный проект. Не является работой участника.</p></div>
+  </footer>
+</body>
+</html>

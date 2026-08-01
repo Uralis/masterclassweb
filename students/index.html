@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рабочая тетрадь учащегося — Веб-проект</title>
+<meta name="description" content="Локально сохраняемые рабочие материалы для восьми мастер-классов: бриф, прототип, визуальная система, аудит, отчёт о дефекте и рефлексия.">
+<link rel="shortcut icon" href="../favicon.svg">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-root-prefix="../" data-page="students/index.html">
+<a class="skip-link" href="#main-content">Перейти к содержанию</a><header class="site-header"><div class="shell header-inner">
+<a class="brand" aria-label="Веб-проект — на главную" href="../index.html"><span aria-hidden="true">&lt;/&gt;</span><span class="brand-copy"><strong>Веб-проект</strong><small>8 практических занятий</small></span></a><nav class="desktop-nav" aria-label="Основная навигация"><a href="../workshops/index.html">Маршрут</a><a href="../handbook/index.html">Справочник</a><a aria-current="page" href="index.html">Рабочая тетрадь</a><a href="../teachers/index.html">Педагогу</a><a href="../downloads/index.html">Скачать</a></nav><details class="mobile-menu"><summary>Меню</summary><nav aria-label="Мобильная навигация"><a href="../workshops/index.html">Маршрут</a><a href="../handbook/index.html">Справочник</a><a aria-current="page" href="index.html">Рабочая тетрадь</a><a href="../teachers/index.html">Педагогу</a><a href="../downloads/index.html">Скачать</a><a href="../diagnostics/index.html">Диагностика</a><a href="../safety/index.html">Безопасность</a></nav></details>
+</div></header><main id="main-content"><section class="page-hero"><div class="shell page-hero-inner">
+<p class="eyebrow">Рабочая тетрадь учащегося</p>
+<h1>Все решения проекта — в одном месте</h1>
+<p>Поля сохраняются автоматически только в этом браузере. Они не отправляются на сервер и не требуют имени, телефона, фотографии или регистрации.</p>
+<div class="button-row">
+<a class="button button-primary" href="#brief">Открыть первый материал</a><button class="button button-secondary print-button" type="button">Распечатать материалы</button>
+</div>
+</div></section><section class="workbook-instructions"><div class="shell workbook-instructions__grid">
+<article><span>1</span><h2>Заполняй во время работы</h2>
+<p>Не пытайся заполнить всё заранее. Каждый раздел связан с конкретным занятием.</p></article><article><span>2</span><h2>Скачивай контрольные копии</h2>
+<p>Локальные данные могут исчезнуть после очистки браузера или смены устройства.</p></article><article><span>3</span><h2>Пиши наблюдаемые факты</h2>
+<p>«Кнопка не открылась на 360 px» полезнее, чем «получилось плохо».</p></article>
+</div></section><section class="section page-section workbook-section"><div class="shell"><div class="workbook-layout">
+<aside class="workbook-index" aria-label="Разделы рабочей тетради"><div>
+<p>Заполнено</p>
+<strong>…</strong><div class="mini-progress" role="progressbar" aria-label="Заполнение рабочей тетради" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div>
+<small>Автосохранение в этом браузере</small>
+</div>
+<nav><a href="#brief"><span>01</span>Проектный бриф</a><a href="#prototype"><span>02</span>Проверка прототипа</a><a href="#visual"><span>03</span>Визуальная система</a><a href="#accessibility"><span>04</span>Аудит адаптивности и доступности</a><a href="#defect"><span>05</span>Отчёт о дефекте</a><a href="#defense"><span>06</span>Защита и профессиональная рефлексия</a></nav><button class="button button-primary" type="button">Скачать все ответы</button></aside><div class="workbook-pages">
+<section id="brief" class="workbook-sheet" aria-labelledby="brief-title"><header><span>Материал 01</span><h2 id="brief-title">Проектный бриф</h2>
+<p>Заполняется на первом занятии и используется до защиты.</p></header><div class="workbook-fields">
+<label for="workbook-participant-code"><strong>Код участника</strong><span>Без ФИО. Например: G1-07.</span><input id="workbook-participant-code" type="text" placeholder="________" value=""></label><label for="workbook-project-title"><strong>Рабочее название</strong><span>Название описывает проект, а не автора.</span><input id="workbook-project-title" type="text" value=""></label><label for="workbook-audience"><strong>Для кого создаётся страница</strong><span>Конкретная группа и ситуация использования.</span><input id="workbook-audience" type="text" value=""></label><label for="workbook-problem"><strong>Проблема или потребность</strong><span>Что сейчас трудно понять, найти или сделать?</span><textarea id="workbook-problem" rows="3"></textarea></label><label for="workbook-action"><strong>Главное действие пользователя</strong><span>После просмотра страницы пользователь сможет…</span><textarea id="workbook-action" rows="3"></textarea></label><label for="workbook-sections"><strong>Обязательные разделы</strong><span>3–5 разделов в логичном порядке.</span><textarea id="workbook-sections" rows="4"></textarea></label><label for="workbook-success"><strong>Как проверить результат</strong><span>Три наблюдаемых признака готовой страницы.</span><textarea id="workbook-success" rows="3"></textarea></label><label for="workbook-restrictions"><strong>Ограничения и безопасность</strong><span>Что не размещаем и какой способ показа допустим?</span><textarea id="workbook-restrictions" rows="3"></textarea></label>
+</div></section><section id="prototype" class="workbook-sheet" aria-labelledby="prototype-title"><header><span>Материал 02</span><h2 id="prototype-title">Проверка прототипа</h2>
+<p>Фиксируются наблюдения партнёра, а не оценка вкуса.</p></header><div class="workbook-fields">
+<label for="workbook-first-message"><strong>Главное сообщение первого экрана</strong><span>Что должно быть понятно за 10 секунд?</span><textarea id="workbook-first-message" rows="2"></textarea></label><label for="workbook-primary-action"><strong>Основное действие</strong><span>Точный текст кнопки или ссылки.</span><input id="workbook-primary-action" type="text" value=""></label><label for="workbook-section-order"><strong>Порядок разделов</strong><span>Почему пользователь движется именно так?</span><textarea id="workbook-section-order" rows="3"></textarea></label><label for="workbook-ten-seconds"><strong>Что партнёр понял за 10 секунд</strong><span>Запиши его ответ максимально близко к формулировке.</span><textarea id="workbook-ten-seconds" rows="3"></textarea></label><label for="workbook-prototype-barrier"><strong>Что партнёр не сразу нашёл</strong><span>Конкретный элемент или информация.</span><textarea id="workbook-prototype-barrier" rows="3"></textarea></label><label for="workbook-prototype-change"><strong>Какое изменение внесено</strong><span>Свяжи изменение с наблюдаемым затруднением.</span><textarea id="workbook-prototype-change" rows="3"></textarea></label>
+</div></section><section id="visual" class="workbook-sheet" aria-labelledby="visual-title"><header><span>Материал 03</span><h2 id="visual-title">Визуальная система</h2>
+<p>Небольшой повторяемый набор правил до начала CSS.</p></header><div class="workbook-fields">
+<label for="workbook-colors"><strong>Цвета</strong><span>Основной, акцент, фон и цвет текста с HEX-кодами.</span><textarea id="workbook-colors" rows="3" placeholder="#______"></textarea></label><label for="workbook-font"><strong>Шрифт и размеры</strong><span>Системный стек и уровни h1, h2, обычного текста.</span><textarea id="workbook-font" rows="3"></textarea></label><label for="workbook-spacing"><strong>Отступы и ширина</strong><span>Повторяемая шкала и максимальная ширина контейнера.</span><textarea id="workbook-spacing" rows="2"></textarea></label><label for="workbook-components"><strong>Правила компонентов</strong><span>Как выглядят кнопка, карточка, ссылка и фокус?</span><textarea id="workbook-components" rows="4"></textarea></label><label for="workbook-contrast"><strong>Результат проверки читаемости</strong><span>Что пришлось изменить после проверки?</span><textarea id="workbook-contrast" rows="3"></textarea></label>
+</div></section><section id="accessibility" class="workbook-sheet" aria-labelledby="accessibility-title"><header><span>Материал 04</span><h2 id="accessibility-title">Аудит адаптивности и доступности</h2>
+<p>Проблема связывается с условиями, пользователем и повторной проверкой.</p></header><div class="workbook-fields">
+<label for="workbook-audit-condition"><strong>Условие проверки</strong><span>Ширина экрана, масштаб или навигация клавиатурой.</span><input id="workbook-audit-condition" type="text" value=""></label><label for="workbook-audit-problem"><strong>Обнаруженная проблема</strong><span>Что конкретно произошло?</span><textarea id="workbook-audit-problem" rows="3"></textarea></label><label for="workbook-audit-impact"><strong>Влияние на пользователя</strong><span>Что стало трудно прочитать, найти или выполнить?</span><textarea id="workbook-audit-impact" rows="3"></textarea></label><label for="workbook-audit-fix"><strong>Внесённое исправление</strong><span>Какое правило или элемент изменён?</span><textarea id="workbook-audit-fix" rows="3"></textarea></label><label for="workbook-audit-retest"><strong>Повторная проверка</strong><span>Как подтверждено устранение барьера?</span><textarea id="workbook-audit-retest" rows="3"></textarea></label>
+</div></section><section id="defect" class="workbook-sheet" aria-labelledby="defect-title"><header><span>Материал 05</span><h2 id="defect-title">Отчёт о дефекте</h2>
+<p>Факты, по которым другой человек сможет повторить проблему.</p></header><div class="workbook-fields">
+<label for="workbook-defect-title"><strong>Короткое название</strong><span>Условие и наблюдаемый результат.</span><input id="workbook-defect-title" type="text" value=""></label><label for="workbook-defect-environment"><strong>Среда</strong><span>Браузер, размер экрана и способ управления.</span><input id="workbook-defect-environment" type="text" value=""></label><label for="workbook-defect-steps"><strong>Шаги для повторения</strong><span>Нумерованная последовательность действий.</span><textarea id="workbook-defect-steps" rows="5"></textarea></label><label for="workbook-defect-expected"><strong>Ожидаемый результат</strong><span>Что должно произойти по брифу или сценарию?</span><textarea id="workbook-defect-expected" rows="3"></textarea></label><label for="workbook-defect-actual"><strong>Фактический результат</strong><span>Что произошло на самом деле?</span><textarea id="workbook-defect-actual" rows="3"></textarea></label><label for="workbook-defect-priority"><strong>Приоритет</strong><span>Блокирующий, важный или незначительный — и почему.</span><textarea id="workbook-defect-priority" rows="2"></textarea></label><label for="workbook-defect-retest"><strong>Результат повторной проверки</strong><span>Исправлено ли расхождение и что ещё перепроверено?</span><textarea id="workbook-defect-retest" rows="3"></textarea></label>
+</div></section><section id="defense" class="workbook-sheet" aria-labelledby="defense-title"><header><span>Материал 06</span><h2 id="defense-title">Защита и профессиональная рефлексия</h2>
+<p>Опыт описывается через действия и следующий шаг, без профориентационных ярлыков.</p></header><div class="workbook-fields">
+<label for="workbook-defense-task"><strong>Аудитория, задача и решение</strong><span>Одно связное вступление на 20–30 секунд.</span><textarea id="workbook-defense-task" rows="3"></textarea></label><label for="workbook-defense-evidence"><strong>Доказательство качества</strong><span>Какой тест, отзыв или исправление показать?</span><textarea id="workbook-defense-evidence" rows="3"></textarea></label><label for="workbook-independent"><strong>Что выполнено самостоятельно</strong><span>Назови конкретные действия.</span><textarea id="workbook-independent" rows="3"></textarea></label><label for="workbook-help"><strong>Где и какая помощь понадобилась</strong><span>Инструкция, подсказка, партнёр или педагог.</span><textarea id="workbook-help" rows="3"></textarea></label><label for="workbook-interest"><strong>Какой вид работы был интересен</strong><span>Содержание, проектирование, оформление, код или тестирование — и почему.</span><textarea id="workbook-interest" rows="3"></textarea></label><label for="workbook-difficulty"><strong>Что оказалось трудным</strong><span>Как действовал после затруднения?</span><textarea id="workbook-difficulty" rows="3"></textarea></label><label for="workbook-next-step"><strong>Следующий шаг на ближайший месяц</strong><span>Небольшое действие, срок и источник поддержки.</span><textarea id="workbook-next-step" rows="3"></textarea></label>
+</div></section><div class="workbook-privacy">
+<strong>Где хранятся записи</strong><p>Значения сохраняются в локальном хранилище этого браузера. Сайт не получает и не отправляет их. Перед переходом на другое устройство, очисткой браузера или общей работой за компьютером скачай текстовую копию.</p>
+</div>
+</div>
+</div></div></section><section class="section workbook-help"><div class="shell workbook-help__grid">
+<div>
+<p class="eyebrow">Если непонятно, что писать</p>
+<h2>Вернись к действиям занятия</h2>
+<p>На странице каждого мастер-класса есть точные шаги, критерии, типичные ошибки и четыре коротких вопроса для записи. Справочник объясняет общие термины и алгоритм отладки.</p>
+</div>
+<div class="button-row">
+<a class="button button-primary" href="../workshops/index.html">Выбрать занятие</a><a class="button button-quiet" href="../handbook/index.html">Открыть справочник</a>
+</div>
+</div></section></main><footer class="site-footer"><div class="shell footer-grid">
+<div>
+<a class="brand brand-footer" href="../index.html"><span aria-hidden="true">&lt;/&gt;</span><strong>Веб-проект</strong></a><p>Информационно-методический сайт серии профориентационных мастер-классов по веб-технологиям для учащихся 8–9 классов.</p>
+</div>
+<div>
+<h2>Разделы</h2>
+<a href="../program/index.html">О программе</a><a href="../workshops/index.html">Все занятия</a><a href="../examples/index.html">Примеры</a><a href="../about-kit/index.html">О комплекте</a>
+</div>
+<div>
+<h2>Важно</h2>
+<p>Материалы помогают осмыслить первый опыт, но не используются для профотбора и не определяют способности учащегося.</p>
+</div>
+</div>
+<div class="shell footer-bottom">
+<span>Комплект 3.0 · 31 июля 2026</span><span>Разработчик: Федосеев Павел Алексеевич</span>
+</div></footer><script src="../assets/site.js" defer></script>
+</body>
+</html>
