@@ -29,7 +29,7 @@
       window.localStorage.setItem(key, JSON.stringify(value));
       return true;
     } catch (_) {
-      return false;
+      alert("Браузер не сохранил изменения. Скачайте текущие записи до ухода со страницы.");return false;
     }
   }
 
@@ -54,6 +54,108 @@
     anchor.remove();
     URL.revokeObjectURL(url);
   }
+
+  const fieldsMap={"css-layout": {"notes": ["Переменные", "Компонент", "Связь с прототипом", "Уточнение"], "checks": ["Цвета взяты из визуальной системы.", "Страница не перегружена декоративными эффектами.", "Между блоками достаточно воздуха.", "Интерактивные элементы имеют заметный фокус.", "Оформление помогает читать содержание."]}, "defense-reflection": {"notes": ["Задача и решение", "Доказательство", "Личный вклад", "Следующий шаг"], "checks": ["Выступление не превращается в пересказ всего кода.", "Показана связь результата с исходным брифом.", "Обратная связь основана на критериях.", "Сертификат, если используется, перечисляет действия, а не «профессию».", "Следующий шаг конкретен и выполним."]}, "javascript-interaction": {"notes": ["Сценарий", "Селекторы", "Состояния", "Отладка"], "checks": ["Идентификаторы в HTML и JS совпадают.", "Скрипт загружается после разметки.", "Текст кнопки или состояние понятно пользователю.", "Элемент работает после перезагрузки.", "Ошибка описывается конкретно, а не «ничего не работает»."]}, "project-brief": {"notes": ["Аудитория", "Задача", "Главное действие", "Ограничения"], "checks": ["Название связано с задачей, а не с именем автора.", "Аудитория описана конкретнее, чем «для всех».", "Главное действие можно проверить.", "Разделы помогают выполнить это действие.", "Нет лишних персональных данных."]}, "responsive-accessible": {"notes": ["Условие проверки", "Барьер", "Исправление", "Повторная проверка"], "checks": ["Основное содержание доступно на телефоне.", "Кнопки и ссылки не накладываются друг на друга.", "Фокус не удалён через outline: none.", "Контраст текста достаточен для чтения.", "Анимация не мешает и может быть уменьшена."]}, "semantic-html": {"notes": ["Структура", "Заголовки", "Проверка без CSS", "Найденная ошибка"], "checks": ["Файл открывается двойным щелчком без сервера.", "В консоли нет критических ошибок разметки.", "Заголовки описывают содержание разделов.", "Нет реальных личных контактов.", "Текст соответствует брифу."]}, "testing-publishing": {"notes": ["Сценарий", "Ожидание и факт", "Приоритет", "Повторная проверка"], "checks": ["Проверены обязательные требования брифа.", "Все внутренние ссылки и кнопки работают.", "Пройдены мобильная и клавиатурная проверки.", "Источники изображений допустимы.", "Публикация не требуется для завершения занятия."]}, "ux-ui-prototype": {"notes": ["Путь пользователя", "Первый экран", "Проверка", "Изменение"], "checks": ["Страница понятна без объяснения автора.", "Есть один основной визуальный акцент.", "Текст можно прочитать без увеличения.", "Цвет не является единственным способом передать смысл.", "Решения связаны с брифом."]}};
+  const bookLabels=["Код участника", "Рабочее название", "Для кого создаётся страница", "Проблема или потребность", "Главное действие пользователя", "Обязательные разделы", "Как проверить результат", "Ограничения и безопасность", "Главное сообщение первого экрана", "Основное действие", "Порядок разделов", "Что партнёр понял за 10 секунд", "Что партнёр не сразу нашёл", "Какое изменение внесено", "Цвета", "Шрифт и размеры", "Отступы и ширина", "Правила компонентов", "Результат проверки читаемости", "Условие проверки", "Обнаруженная проблема", "Влияние на пользователя", "Внесённое исправление", "Повторная проверка", "Короткое название", "Среда", "Шаги для повторения", "Ожидаемый результат", "Фактический результат", "Приоритет", "Результат повторной проверки", "Аудитория, задача и решение", "Доказательство качества", "Что выполнено самостоятельно", "Где и какая помощь понадобилась", "Какой вид работы был интересен", "Что оказалось трудным", "Следующий шаг на ближайший месяц"];
+
+  const readMap = key => {
+    const v = readJson(key,{});
+    return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+  };
+  function lessonData(slug) {
+    const m=fieldsMap[slug], notes=readMap('web-project-notebook-v2:'+slug), checks=readMap('web-project-checklist-v2:'+slug);
+    return {notes:m.notes.map(k=>String(notes[k]??'').trim()),checks:m.checks.map(k=>checks[k]===true)};
+  }
+  function confirmFinish(slug) {
+    const l=lessonData(slug), c=l.checks.filter(Boolean).length, n=l.notes.filter(Boolean).length;
+    if(c===5 && n===4) return true;
+    return confirm('Самопроверка: '+c+' из 5. Ответы: '+n+' из 4.\nОтметить занятие для себя без остальных записей? Учителю работа не отправится.');
+  }
+  function buildReport() {
+    const fields=[...document.querySelectorAll('.workbook-sheet [id^="workbook-"]')];
+    const book=fields.map(f=>f.value.trim());
+    const lessons=workshops.map(([,slug])=>lessonData(slug));
+    return {version:'web-portfolio-1',book,lessons};
+  }
+  function asText(report) {
+    let out=['РАБОЧАЯ ТЕТРАДЬ И ЗАПИСИ 8 ЗАНЯТИЙ','Самопроверка ученика. Проект прилагается отдельно.',''];
+    report.book.forEach((v,i)=>out.push(bookLabels[i],v||'—',''));
+    report.lessons.forEach(({notes,checks},i)=>{
+      const [num,slug,title]=workshops[i], m=fieldsMap[slug];
+      out.push(num+'. '+title,'Самопроверка: '+checks.filter(Boolean).length+'/5');
+      checks.forEach((v,k)=>out.push((v?'[x] ':'[ ] ')+m.checks[k]));
+      notes.forEach((v,k)=>out.push(m.notes[k],v||'—'));
+      out.push('');
+    });
+    return out.join('\n');
+  }
+  function initExchange() {
+    const clear=document.getElementById('clear-local');
+    if(clear)clear.onclick=()=>{
+      if(!confirm('Стереть общую тетрадь, записи всех 8 занятий и отметки в этом профиле? Действие необратимо.'))return;
+      for(const k of [workbookKey,progressKey,...workshops.flatMap(([,slug])=>['web-project-notebook-v2:'+slug,'web-project-checklist-v2:'+slug])])localStorage.removeItem(k);
+      location.reload();
+    };
+    const save=document.getElementById('send-report');
+    if(save) document.getElementById("text-copy").onclick=()=>downloadText("portfolio.txt",asText(buildReport()));
+    if(save) save.onclick=()=>{
+      const data=buildReport();
+      const id=document.getElementById('workbook-participant-code');
+      if(!id.value.trim()){id.focus();id.setCustomValidity('Введи условный код, например А07.');id.reportValidity();id.oninput=()=>id.setCustomValidity('');return;}
+      if(confirm('В файл войдут общая тетрадь и записи всех занятий из этого браузера. Убедись, что они твои и не содержат личных данных. Скачать файл?'))
+        downloadText('portfolio-'+id.value.trim().replace(/[^0-9a-zа-я_-]/gi,'_').slice(0,30)+'.json',JSON.stringify(data,null,2));
+    };
+    const panel=document.querySelector('#review');
+    if(!panel) return;
+    const input=panel.querySelector('input'), list=panel.querySelector('tbody'), info=panel.querySelector('[role=status]');
+    const docs=new Map(), view=panel.querySelector('pre'), notes=panel.querySelector('textarea');
+    function render(){
+      list.replaceChildren();
+      for(const [code,doc] of docs) {
+        const row=list.insertRow();row.insertCell().textContent=code;
+        row.insertCell().textContent=doc.book.filter(Boolean).length+'/'+bookLabels.length;
+        for(const l of doc.lessons)row.insertCell().textContent=l.notes.filter(Boolean).length+' · '+l.checks.filter(Boolean).length;
+        const btn=document.createElement('button');btn.type='button';btn.className='text-button';btn.textContent='Открыть';
+        row.insertCell().append(btn);btn.onclick=()=>{view.textContent=asText(doc);view.hidden=false;view.focus()};
+      }
+    }
+    input.onchange=async()=>{
+      const files=Array.from(input.files);let rejected=0;
+      for(const f of files)try{
+        if(f.size>5000000)throw Error();
+        const d=JSON.parse(await f.text());
+        const strings=(a,len)=>Array.isArray(a)&&a.length===len&&a.every(x=>typeof x==='string');
+        if(d.version!=='web-portfolio-1'||!strings(d.book,bookLabels.length)||!d.book[0].trim()||
+          !Array.isArray(d.lessons)||d.lessons.length!==8||!d.lessons.every(l=>strings(l.notes,4)&&Array.isArray(l.checks)&&l.checks.length===5&&l.checks.every(v=>typeof v==='boolean')))throw Error();
+        const code=d.book[0].trim();
+        if(docs.has(code)&&!confirm('Код '+code.slice(0,40)+' уже есть. Заменить его отчёт?'))continue;
+        docs.set(code,d);view.hidden=true;
+      }catch{rejected++}
+      input.value='';render();info.textContent='Отчётов в таблице: '+docs.size+'. Неверный формат или размер более 5 МБ: '+rejected+'.';
+    };
+    panel.querySelector('#summary').onclick=()=>{
+      if(!docs.size&&!notes.value.trim()){info.textContent='Добавьте отчёт или наблюдение.';return}
+      const rows=['Код | Тетрадь | Занятия 1–8 (ответы из 4 · отметки из 5)'];
+      for(const row of list.rows)rows.push(Array.from(row.cells).slice(0,-1).map(c=>c.textContent.replace(/[\r\n|]/g,' ')).join(' | '));
+      downloadText('group.txt',rows.join('\n')+'\n\nНаблюдения учителя\n'+notes.value);
+    };
+    panel.querySelector('#forget').onclick=()=>{
+      if(!confirm('Убрать отчёты и заметки из этой вкладки? Сначала скачайте сводку.'))return;
+      docs.clear();render();notes.value='';view.textContent='';view.hidden=true;info.textContent='Таблица очищена.';
+    };
+  }
+  function initExamples(){
+    document.querySelectorAll('[data-switch]').forEach(btn=>{
+      const el=document.getElementById(btn.dataset.switch);
+      btn.onclick=()=>{const state=el.classList.toggle(btn.dataset.mode);btn.setAttribute('aria-pressed',String(state))};
+    });
+    const toggle=document.getElementById('try-toggle');
+    if(toggle)toggle.onclick=()=>{
+      const more=document.getElementById('more-info');more.hidden=!more.hidden;toggle.setAttribute('aria-expanded',String(!more.hidden));
+      toggle.textContent=more.hidden?'Показать время':'Скрыть время';
+    };
+  }
+  document.addEventListener('DOMContentLoaded',()=>{initExchange();initExamples()});
 
   function initPrintButtons() {
     document.querySelectorAll(".print-button").forEach(function (button) {
@@ -89,6 +191,7 @@
     inputs.forEach(function (input) {
       input.addEventListener("change", function () {
         const slug = input.id.replace(/^progress-/, "");
+        if(input.checked && !confirmFinish(slug)){input.checked=false;return;}
         completed = input.checked
           ? Array.from(new Set(completed.concat(slug)))
           : completed.filter(function (item) { return item !== slug; });
@@ -121,7 +224,7 @@
     const isStart = completed.length === 0;
     card.innerHTML =
       '<div class="resume-card__status"><span>' + completed.length + '/8</span><p>' +
-        (isStart ? "Твой маршрут ещё не начат" : "Маршрут выполнен на " + percent + "%") +
+        (isStart ? "Твой маршрут ещё не начат" : "По твоим отметкам пройдено " + percent + "%") +
       '</p></div>' +
       '<div class="resume-card__bar" role="progressbar" aria-label="Прогресс по занятиям" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + percent + '"><span style="width:' + percent + '%"></span></div>' +
       '<p class="resume-card__kicker">' + (isStart ? "Первый шаг" : "Продолжить с контрольной точки") + '</p>' +
@@ -142,12 +245,13 @@
       const completed = readJson(progressKey, []);
       const active = Array.isArray(completed) && completed.includes(slug);
       button.classList.toggle("is-complete", active);
-      button.textContent = active ? "Занятие отмечено как пройденное" : "Отметить занятие пройденным";
+      button.textContent = active ? "Моя отметка · снять" : "Отметить для себя";
     }
 
     button.addEventListener("click", function () {
       let completed = readJson(progressKey, []);
       if (!Array.isArray(completed)) completed = [];
+      if(!completed.includes(slug) && !confirmFinish(slug))return;
       completed = completed.includes(slug)
         ? completed.filter(function (item) { return item !== slug; })
         : completed.concat(slug);
@@ -351,18 +455,7 @@
 
     if (download) {
       download.addEventListener("click", function () {
-        const lines = ["РАБОЧАЯ ТЕТРАДЬ УЧАСТНИКА", "«Веб-проект: от задачи пользователя до защиты решения»", ""];
-        layout.querySelectorAll(".workbook-sheet").forEach(function (sheet) {
-          const heading = sheet.querySelector("h2");
-          lines.push((heading ? heading.textContent : "РАЗДЕЛ").toUpperCase(), "");
-          sheet.querySelectorAll("[id^='workbook-']").forEach(function (field) {
-            const label = field.closest("label");
-            const title = label ? label.querySelector("strong") : null;
-            lines.push(title ? title.textContent.trim() : "Поле", field.value.trim() || "Не заполнено", "");
-          });
-        });
-        lines.push("Файл сформирован локально. Данные не отправлялись на сервер.");
-        downloadText("rabochaya-tetrad-web-proekt.txt", lines.join("\n"));
+        downloadText("portfolio.txt",asText(buildReport()));
       });
     }
 

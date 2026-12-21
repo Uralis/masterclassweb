@@ -1,17 +1,18 @@
 <!DOCTYPE html>
+
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Комплект педагога — Веб-проект</title>
-<meta name="description" content="Паспорт, методические принципы, тематический план, технологические карты, диагностика, безопасность и организационные сценарии серии мастер-классов.">
-<link rel="shortcut icon" href="../favicon.svg">
-<link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="../assets/styles.css">
+<meta content="Паспорт, методические принципы, тематический план, технологические карты, диагностика, безопасность и организационные сценарии серии мастер-классов." name="description"/>
+<link href="../favicon.svg" rel="shortcut icon"/>
+<link href="../favicon.svg" rel="icon"/>
+<link href="../assets/styles.css" rel="stylesheet"/>
 </head>
-<body data-root-prefix="../" data-page="teachers/index.html">
+<body data-page="teachers/index.html" data-root-prefix="../">
 <a class="skip-link" href="#main-content">Перейти к содержанию</a><header class="site-header"><div class="shell header-inner">
-<a class="brand" aria-label="Веб-проект — на главную" href="../index.html"><span aria-hidden="true">&lt;/&gt;</span><span class="brand-copy"><strong>Веб-проект</strong><small>8 практических занятий</small></span></a><nav class="desktop-nav" aria-label="Основная навигация"><a href="../workshops/index.html">Маршрут</a><a href="../handbook/index.html">Справочник</a><a href="../students/index.html">Рабочая тетрадь</a><a aria-current="page" href="index.html">Педагогу</a><a href="../downloads/index.html">Скачать</a></nav><details class="mobile-menu"><summary>Меню</summary><nav aria-label="Мобильная навигация"><a href="../workshops/index.html">Маршрут</a><a href="../handbook/index.html">Справочник</a><a href="../students/index.html">Рабочая тетрадь</a><a aria-current="page" href="index.html">Педагогу</a><a href="../downloads/index.html">Скачать</a><a href="../diagnostics/index.html">Диагностика</a><a href="../safety/index.html">Безопасность</a></nav></details>
+<a aria-label="Веб-проект — на главную" class="brand" href="../index.html"><span aria-hidden="true">&lt;/&gt;</span><span class="brand-copy"><strong>Веб-проект</strong><small>8 практических занятий</small></span></a><nav aria-label="Основная навигация" class="desktop-nav"><a href="../workshops/index.html">Маршрут</a><a href="../handbook/index.html">Справочник</a><a href="../students/index.html">Рабочая тетрадь</a><a aria-current="page" href="index.html">Педагогу</a><a href="../downloads/index.html">Скачать</a></nav><details class="mobile-menu"><summary>Меню</summary><nav aria-label="Мобильная навигация"><a href="../workshops/index.html">Маршрут</a><a href="../handbook/index.html">Справочник</a><a href="../students/index.html">Рабочая тетрадь</a><a aria-current="page" href="index.html">Педагогу</a><a href="../downloads/index.html">Скачать</a><a href="../diagnostics/index.html">Диагностика</a><a href="../safety/index.html">Безопасность</a></nav></details>
 </div></header><main id="main-content"><section class="page-hero"><div class="shell page-hero-inner">
 <p class="eyebrow">Комплект педагога</p>
 <h1>Воспроизводимая серия, а не набор ссылок и заданий</h1>
@@ -19,9 +20,9 @@
 <div class="button-row">
 <button class="button button-secondary print-button" type="button">Распечатать комплект</button><a class="button button-primary" href="../downloads/index.html">Скачать материалы</a>
 </div>
-</div></section><nav class="teacher-jump" aria-label="Разделы комплекта педагога"><div class="shell">
+</div></section><nav aria-label="Разделы комплекта педагога" class="teacher-jump"><div class="shell"><a href="#review">Отчёты</a>
 <a href="#passport">Паспорт</a><a href="#method">Методика</a><a href="#plan">План</a><a href="#maps">Техкарты</a><a href="#organization">Организация</a><a href="#diagnostics">Диагностика</a><a href="#risks">Риски</a>
-</div></nav><section class="section page-section teacher-page"><div class="shell teacher-layout">
+</div></nav><section class="shell" id="review"><div class="extra"><h2>Сводка учителя</h2><p>Выберите один или несколько отчётов JSON из <a href="../students/index.html#exchange">тетради</a>. Файлы обрабатываются в этой вкладке. Скачайте сводку перед уходом со страницы.</p><label><b>Отчёты участников</b> <input accept=".json" multiple="" type="file"/></label><p role="status"></p><p>В каждой ячейке сначала указано число ответов из 4, затем число отметок из 5. Это самопроверка. Оцените проект отдельно по <a href="../diagnostics/index.html#rubric">критериям</a>.</p><div class="table-wrap"><table><thead><tr><th>Код</th><th>Тетрадь</th><th>№ 1</th><th>№ 2</th><th>№ 3</th><th>№ 4</th><th>№ 5</th><th>№ 6</th><th>№ 7</th><th>№ 8</th><th>Отчёт</th></tr></thead><tbody></tbody></table></div><pre hidden="" tabindex="-1"></pre><label>Наблюдения педагога<textarea placeholder="Код, дата, задание, что выполнено самостоятельно, какая помощь потребовалась" rows="3"></textarea></label><button class="button button-primary" id="summary">Скачать сводку TXT</button> <button class="text-button" id="forget">Очистить сводку</button></div></section><section class="section page-section teacher-page"><div class="shell teacher-layout">
 <article class="teacher-main"><section id="passport"><p class="section-index">01 · основание программы</p>
 <h2>Паспорт серии мастер-классов</h2>
 <div class="table-wrap"><table><tbody>
@@ -167,7 +168,7 @@
 <span>36 страниц</span><strong>Полный комплект технологических карт</strong><p>Редактируемый документ и готовая версия для печати.</p>
 </div>
 <div class="file-actions">
-<a class="button button-primary" href="../downloads/v3/Tekhnologicheskie_karty_8_master_klassov.docx" download="">Скачать DOCX</a><a class="button button-quiet" href="../downloads/v3/Tekhnologicheskie_karty_8_master_klassov.pdf" download="">Скачать PDF</a><a class="button button-secondary" href="../downloads/v3/Prezentatsii_8_master_klassov.zip" download="">Все презентации · ZIP</a><a class="button button-quiet" href="../downloads/v3/Metodicheskiy_komplekt_v3.0.zip" download="">Весь комплект 3.0</a>
+<a class="button button-primary" download="" href="../downloads/v3/Tekhnologicheskie_karty_8_master_klassov.docx">Скачать DOCX</a><a class="button button-quiet" download="" href="../downloads/v3/Tekhnologicheskie_karty_8_master_klassov.pdf">Скачать PDF</a><a class="button button-secondary" download="" href="../downloads/v3/Prezentatsii_8_master_klassov.zip">Все презентации · ZIP</a><a class="button button-quiet" download="" href="../downloads/v3/Metodicheskiy_komplekt_v3.0.zip">Весь комплект 3.0</a>
 </div>
 </div>
 <div class="tech-cards">
@@ -182,6 +183,11 @@
 </tr></thead>
 <tbody>
 <tr>
+<td>Входная диагностика</td>
+<td>20</td>
+<td>Отвечаешь под кодом участника; имя указывать не требуется.</td>
+<td>Исходные данные</td>
+</tr><tr>
 <td>Организация и мотивация</td>
 <td>10</td>
 <td>Называешь знакомые веб-сервисы и формулируешь, какую задачу они решают.</td>
@@ -189,7 +195,7 @@
 </tr>
 <tr>
 <td>Разбор ролей</td>
-<td>20</td>
+<td>15</td>
 <td>Соотносишь задачи с ролями дизайнера, разработчика, тестировщика и координатора.</td>
 <td>Карта веб-команды</td>
 </tr>
@@ -205,12 +211,7 @@
 <td>Заполняешь название, цель, аудиторию, разделы, действие и ограничения.</td>
 <td>Бриф проекта</td>
 </tr>
-<tr>
-<td>Входная диагностика</td>
-<td>15</td>
-<td>Отвечаешь под кодом участника; имя указывать не требуется.</td>
-<td>Исходные данные</td>
-</tr>
+
 <tr>
 <td>Рефлексия</td>
 <td>5</td>
@@ -219,7 +220,7 @@
 </tr>
 </tbody>
 </table></div>
-<p class="tech-card-link"><a href="../workshops/project-brief/index.html">Открыть полную ученическую инструкцию</a><a href="../downloads/v3/presentations/MK01_web_team_and_brief.pptx" download="">Скачать презентацию · PPTX</a></p></details><details><summary><span>02</span><div>
+<p class="tech-card-link"><a href="../workshops/project-brief/index.html">Открыть полную ученическую инструкцию</a><a download="" href="../downloads/v3/presentations/MK01_web_team_and_brief.pptx">Скачать презентацию · PPTX</a></p></details><details><summary><span>02</span><div>
 <strong>UX/UI: прототип и визуальная система</strong><small>Проверенный прототип и мини-набор визуальных правил</small>
 </div></summary><div class="table-wrap"><table>
 <thead><tr>
@@ -267,7 +268,7 @@
 </tr>
 </tbody>
 </table></div>
-<p class="tech-card-link"><a href="../workshops/ux-ui-prototype/index.html">Открыть полную ученическую инструкцию</a><a href="../downloads/v3/presentations/MK02_UX_UI_prototype.pptx" download="">Скачать презентацию · PPTX</a></p></details><details><summary><span>03</span><div>
+<p class="tech-card-link"><a href="../workshops/ux-ui-prototype/index.html">Открыть полную ученическую инструкцию</a><a download="" href="../downloads/v3/presentations/MK02_UX_UI_prototype.pptx">Скачать презентацию · PPTX</a></p></details><details><summary><span>03</span><div>
 <strong>HTML: семантическая структура</strong><small>Открывающийся в браузере index.html с логичной структурой</small>
 </div></summary><div class="table-wrap"><table>
 <thead><tr>
@@ -315,7 +316,7 @@
 </tr>
 </tbody>
 </table></div>
-<p class="tech-card-link"><a href="../workshops/semantic-html/index.html">Открыть полную ученическую инструкцию</a><a href="../downloads/v3/presentations/MK03_semantic_HTML.pptx" download="">Скачать презентацию · PPTX</a></p></details><details><summary><span>04</span><div>
+<p class="tech-card-link"><a href="../workshops/semantic-html/index.html">Открыть полную ученическую инструкцию</a><a download="" href="../downloads/v3/presentations/MK03_semantic_HTML.pptx">Скачать презентацию · PPTX</a></p></details><details><summary><span>04</span><div>
 <strong>CSS: визуальное оформление и сетка</strong><small>Оформленная версия, сопоставимая с прототипом</small>
 </div></summary><div class="table-wrap"><table>
 <thead><tr>
@@ -363,7 +364,7 @@
 </tr>
 </tbody>
 </table></div>
-<p class="tech-card-link"><a href="../workshops/css-layout/index.html">Открыть полную ученическую инструкцию</a><a href="../downloads/v3/presentations/MK04_CSS_layout.pptx" download="">Скачать презентацию · PPTX</a></p></details><details><summary><span>05</span><div>
+<p class="tech-card-link"><a href="../workshops/css-layout/index.html">Открыть полную ученическую инструкцию</a><a download="" href="../downloads/v3/presentations/MK04_CSS_layout.pptx">Скачать презентацию · PPTX</a></p></details><details><summary><span>05</span><div>
 <strong>Адаптивность и доступность</strong><small>Исправленная мобильная версия и заполненный чек-лист доступности</small>
 </div></summary><div class="table-wrap"><table>
 <thead><tr>
@@ -411,7 +412,7 @@
 </tr>
 </tbody>
 </table></div>
-<p class="tech-card-link"><a href="../workshops/responsive-accessible/index.html">Открыть полную ученическую инструкцию</a><a href="../downloads/v3/presentations/MK05_responsive_accessibility.pptx" download="">Скачать презентацию · PPTX</a></p></details><details><summary><span>06</span><div>
+<p class="tech-card-link"><a href="../workshops/responsive-accessible/index.html">Открыть полную ученическую инструкцию</a><a download="" href="../downloads/v3/presentations/MK05_responsive_accessibility.pptx">Скачать презентацию · PPTX</a></p></details><details><summary><span>06</span><div>
 <strong>JavaScript: интерактивный сценарий</strong><small>Один работающий и понятный интерактивный элемент</small>
 </div></summary><div class="table-wrap"><table>
 <thead><tr>
@@ -459,7 +460,7 @@
 </tr>
 </tbody>
 </table></div>
-<p class="tech-card-link"><a href="../workshops/javascript-interaction/index.html">Открыть полную ученическую инструкцию</a><a href="../downloads/v3/presentations/MK06_JavaScript_interaction.pptx" download="">Скачать презентацию · PPTX</a></p></details><details><summary><span>07</span><div>
+<p class="tech-card-link"><a href="../workshops/javascript-interaction/index.html">Открыть полную ученическую инструкцию</a><a download="" href="../downloads/v3/presentations/MK06_JavaScript_interaction.pptx">Скачать презентацию · PPTX</a></p></details><details><summary><span>07</span><div>
 <strong>Тестирование и публикация</strong><small>Отчёт о тестировании и исправленная сохранённая версия</small>
 </div></summary><div class="table-wrap"><table>
 <thead><tr>
@@ -507,7 +508,7 @@
 </tr>
 </tbody>
 </table></div>
-<p class="tech-card-link"><a href="../workshops/testing-publishing/index.html">Открыть полную ученическую инструкцию</a><a href="../downloads/v3/presentations/MK07_testing_publication.pptx" download="">Скачать презентацию · PPTX</a></p></details><details><summary><span>08</span><div>
+<p class="tech-card-link"><a href="../workshops/testing-publishing/index.html">Открыть полную ученическую инструкцию</a><a download="" href="../downloads/v3/presentations/MK07_testing_publication.pptx">Скачать презентацию · PPTX</a></p></details><details><summary><span>08</span><div>
 <strong>Защита проекта и профессиональная рефлексия</strong><small>Защита, заполненная рубрика и реалистичный следующий шаг</small>
 </div></summary><div class="table-wrap"><table>
 <thead><tr>
@@ -525,7 +526,7 @@
 </tr>
 <tr>
 <td>Защита проектов</td>
-<td>45</td>
+<td>40</td>
 <td>Представляешь задачу, решение, демонстрацию, вклад и ограничение.</td>
 <td>Выступление</td>
 </tr>
@@ -537,7 +538,7 @@
 </tr>
 <tr>
 <td>Итоговая диагностика</td>
-<td>15</td>
+<td>20</td>
 <td>Повторно отвечаешь под тем же кодом участника.</td>
 <td>Итоговые данные</td>
 </tr>
@@ -555,7 +556,7 @@
 </tr>
 </tbody>
 </table></div>
-<p class="tech-card-link"><a href="../workshops/defense-reflection/index.html">Открыть полную ученическую инструкцию</a><a href="../downloads/v3/presentations/MK08_defense_reflection.pptx" download="">Скачать презентацию · PPTX</a></p></details>
+<p class="tech-card-link"><a href="../workshops/defense-reflection/index.html">Открыть полную ученическую инструкцию</a><a download="" href="../downloads/v3/presentations/MK08_defense_reflection.pptx">Скачать презентацию · PPTX</a></p></details>
 </div></section><section id="organization"><p class="section-index">05 · организация и дифференциация</p>
 <h2>Подготовка группы и два рабочих формата</h2>
 <div class="comparison-grid">
@@ -675,7 +676,7 @@
 <td>Учащийся обязан связать изменения с собственным брифом и объяснить хотя бы одно решение.</td>
 </tr>
 </tbody>
-</table></div></section></article><aside class="teacher-side" aria-label="Краткие ссылки педагога"><div>
+</table></div></section></article><aside aria-label="Краткие ссылки педагога" class="teacher-side"><div>
 <p class="eyebrow">Перед первым занятием</p>
 <ol>
 <li>Проверить локальный комплект.</li>
@@ -704,6 +705,6 @@
 </div>
 <div class="shell footer-bottom">
 <span>Комплект 3.0 · 31 июля 2026</span><span>Разработчик: Федосеев Павел Алексеевич</span>
-</div></footer><script src="../assets/site.js" defer></script>
+</div></footer><script defer="" src="../assets/site.js"></script>
 </body>
 </html>

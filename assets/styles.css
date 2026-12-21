@@ -5754,3 +5754,22 @@ tbody tr:last-child td {
     break-inside: avoid;
   }
 }
+
+.extra{background:#f0f7f2;color:#173e36;padding:clamp(16px,3vw,32px);margin:24px 0;border:1px solid #c2d8ce;border-radius:18px;overflow-wrap:anywhere}
+.extra h2,.extra h3{font-size:clamp(24px,3vw,36px);line-height:1.12;margin:0 0 16px}
+.extra p{margin:12px 0;line-height:1.55}.extra a:not(.button){text-decoration:underline}.extra button{margin:4px 0;border:1px solid #86ad9f;cursor:pointer;padding:10px 14px;border-radius:9px}
+.extra button[aria-pressed=true]{background:#124939;color:white}.extra button[aria-pressed=false]{background:white;color:#11392e}
+.extra input,.extra textarea{max-width:100%}.extra textarea,.extra pre{display:block;width:100%;background:white;padding:14px;border:1px solid #abbbb6;border-radius:10px;font:inherit;margin:10px 0;white-space:pre-wrap;max-height:380px;overflow:auto;overflow-wrap:anywhere}
+.extra [hidden]{display:none!important}.extra table{min-width:770px}.extra td,.extra th{padding:9px;white-space:nowrap}
+#club{padding:18px 12px;background:white;margin:14px 0;max-width:100%}#club.decor{background:#123f37;color:white;border-radius:12px}#club.decor div{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}#club.decor span{background:#ffebac;color:#143d35;padding:10px;border-radius:8px}#club.slim{width:260px}
+.teacher-layout>*,.diagnostics-layout>*,.lesson-hero__copy,.teacher-main>*,.diagnostics-main>*,.lesson-main,.lesson-layout>*{min-width:0}
+.table-wrap{max-width:100%;overflow-x:auto}
+#review,#exchange{scroll-margin-top:135px}
+@media(max-width:920px){
+main h1,main h2,main h3,.extra{overflow-wrap:anywhere;hyphens:auto}
+.teacher-layout,.diagnostics-layout,.lesson-hero .shell{grid-template-columns:minmax(0,1fr)}
+.teacher-main,.diagnostics-main,.teacher-main section,.diagnostics-main section,.lesson-hero__copy{max-width:100%;min-width:0;overflow-wrap:anywhere}
+.teacher-main section>*,.diagnostics-main section>*{min-width:0;max-width:100%}
+.lesson-hero h1{font-size:clamp(27px,7.6vw,52px)}
+}
+@media print{#review,#exchange{display:none}}
